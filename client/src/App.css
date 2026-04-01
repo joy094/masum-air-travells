@@ -1,0 +1,46 @@
+/* src/App.css */
+:root {
+  --primary: #004d40;
+  --secondary: #00796b;
+  --accent: #d4af37;
+  --bg-light: #f8fbf9;
+  --white: #ffffff;
+  --text-dark: #2d3436;
+  --text-muted: #636e72;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* আইকনগুলোর গ্যাপ ফিক্স করতে এটাই আসল সমাধান */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px !important;
+  height: 100%;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--primary);
+  width: 36px; /* ফিক্সড সাইজ */
+  height: 36px;
+  line-height: 1;
+}
+
+/* মোবাইল নেভিগেশনের জন্য প্যাডিং */
+@media (max-width: 900px) {
+  body {
+    padding-bottom: 80px;
+  }
+}
