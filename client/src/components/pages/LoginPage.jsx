@@ -1,71 +1,131 @@
-import React, { useEffect, useState } from "react";
-import Layout from "./Layout";
+import React, { useState } from "react";
 import axios from "axios";
+import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useCart } from "../../context/cart";
-import { useNavigate } from "react-router-dom";
-import { useLocation } from "react-router-dom";
 import { useAuth } from "../../context/auth";
-// import "./LoginPage.css"; // Custom CSS for LoginPage
+import "./LoginPage.css";
 
-// Login page
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [step, setStep] = useState(1);
   const [auth, setAuth] = useAuth();
 
-  const handleSubmit = async (e) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // ওটিপি পাঠানোর ফাংশন
+  const handleSendOtp = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("/api/v1/auth/login", {
-        email,
-        password,
-      });
-      if (res.data.success) {
-        toast.success("Login successful");
-        setAuth({ ...auth, user: res.data.user, token: res.data.token });
-        localStorage.setItem("auth", JSON.stringify(res.data));
-        setTimeout(() => navigate(location.state || "/"), 1000);
-      } else {
-        toast.error(res.data.message);
+      const { data } = await axios.post("/api/v1/auth/send-otp", { phone });
+      if (data?.success) {
+        toast.success(data.message);
+        setStep(2);
       }
     } catch (error) {
-      toast.error("Something went wrong");
+      // যদি ব্যাকএন্ড থেকে notRegistered: true আসে
+      if (error.response?.data?.notRegistered) {
+        toast.info(
+          "আপনার এই নম্বরটি নিবন্ধিত নয়। লগইন করতে প্রথমে অন্তত একবার 'দ্রুত দান' করুন, আপনার প্রোফাইল অটোমেটিক তৈরি হয়ে যাবে।",
+          { autoClose: 8000, position: "top-center" },
+        );
+      } else {
+        toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
+      }
+    }
+  };
+
+  // ওটিপি ভেরিফাই লজিক (আগের মতই)
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    try {
+      const { data } = await axios.post("/api/v1/auth/verify-otp", {
+        phone,
+        otp,
+      });
+      if (data?.success) {
+        toast.success(data.message);
+        setAuth({ ...auth, user: data.user, token: data.token });
+        localStorage.setItem("auth", JSON.stringify(data));
+        navigate(location.state || "/dashboard/user");
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || "ভুল ওটিপি");
     }
   };
 
   return (
-    <Layout>
-      <div className="auth-container">
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <h1>Login</h1>
-          <input
-            type="email"
-            placeholder="Email"
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <button type="submit" className="btn-primary">
-            Login
-          </button>
-          <button
-            type="button"
-            className="btn-link"
-            onClick={() => navigate("/fogot-password")}
-          >
-            Forgot Password?
-          </button>
-        </form>
+    <div className="login-container">
+      <div className="login-box">
+        <div className="login-header">
+          <div className="icon-circle">
+            <i
+              className={`fa-solid ${step === 1 ? "fa-mobile-screen-button" : "fa-shield-halved"}`}
+            ></i>
+          </div>
+          <h2>{step === 1 ? "লগইন করুন" : "ওটিপি যাচাই করুন"}</h2>
+          <p>
+            {step === 1
+              ? "আপনার ফোন নম্বর দিয়ে শুরু করুন"
+              : `${phone} নম্বরে পাঠানো কোডটি লিখুন`}
+          </p>
+        </div>
+
+        {step === 1 ? (
+          <form onSubmit={handleSendOtp} className="fade-in">
+            <div className="input-field">
+              <label>ফোন নম্বর</label>
+              <div className="input-wrapper">
+                <i className="fa-solid fa-phone"></i>
+                <input
+                  type="text"
+                  placeholder="017XXXXXXXX"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+            <button type="submit" className="login-submit-btn">
+              ওটিপি পাঠান
+            </button>
+
+            {/* নতুন ইউজারদের জন্য ইনফো নোট */}
+            <div className="login-info-note">
+              <i className="fa-solid fa-circle-info"></i>
+              <p>
+                আমাদের এখানে আলাদা রেজিস্ট্রেশন করার প্রয়োজন নেই। প্রথমবার
+                <b> 'দ্রুত দান'</b> করলেই আপনার প্রোফাইল তৈরি হয়ে যাবে।
+              </p>
+            </div>
+          </form>
+        ) : (
+          <form onSubmit={handleVerifyOtp} className="fade-in">
+            <div className="input-field">
+              <label>৪ ডিজিটের ওটিপি</label>
+              <div className="otp-wrapper">
+                <input
+                  type="text"
+                  maxLength="4"
+                  placeholder="X X X X"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  required
+                  autoFocus
+                />
+              </div>
+            </div>
+            <button type="submit" className="login-submit-btn">
+              ভেরিফাই করুন
+            </button>
+            <p className="resend-text" onClick={() => setStep(1)}>
+              ভুল নম্বর? পরিবর্তন করুন
+            </p>
+          </form>
+        )}
       </div>
-    </Layout>
+    </div>
   );
 };
 

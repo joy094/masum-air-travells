@@ -1,3 +1,5 @@
+//src/components/pages/Footer.jsx
+
 import "./Footer.css";
 
 const Footer = () => (

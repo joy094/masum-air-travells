@@ -1,21 +1,14 @@
-//src/components/pages/Layout.jsx
-
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React from "react";
 import { useAuth } from "../../context/auth";
 import { useCart } from "../../context/cart";
-import { toast } from "react-toastify";
-
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css"; // Don't forget the CSS!
+import "react-toastify/dist/ReactToastify.css";
+import { Outlet } from "react-router-dom"; // এটি যোগ করা হয়েছে
 
 import Header from "./Header";
 import Footer from "./Footer";
 
-
-
-// Layout Component
-export const Layout = ({ children, title = "Barakahmart" }) => {
+export const Layout = ({ children, title = "Sabell_Donation" }) => {
   const [cart] = useCart();
   const [auth] = useAuth();
 
@@ -24,7 +17,8 @@ export const Layout = ({ children, title = "Barakahmart" }) => {
       <Header />
 
       <main className="main-content" style={{ minHeight: "80vh" }}>
-        {children}
+        {/* যদি সরাসরি children পাঠানো হয় সেটা দেখাবে, নাহলে রাউটারের Outlet দেখাবে */}
+        {children ? children : <Outlet />}
       </main>
 
       <ToastContainer autoClose={2000} />

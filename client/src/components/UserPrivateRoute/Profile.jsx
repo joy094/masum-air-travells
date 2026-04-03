@@ -1,7 +1,5 @@
-
-
 import { useEffect, useState } from "react";
-import Layout from "../../components/pages/Layout";
+
 import UserMenu from "./UserMenu";
 import { useAuth } from "../../context/auth";
 import { toast } from "react-toastify";
@@ -30,16 +28,13 @@ const Profile = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.put(
-        "/api/v1/auth/profile",
-        {
-          name,
-          email,
-          password,
-          phone,
-          address,
-        },
-      );
+      const { data } = await axios.put("/api/v1/auth/profile", {
+        name,
+        email,
+        password,
+        phone,
+        address,
+      });
       if (data?.error) {
         toast.error(data.error);
       } else {
@@ -57,7 +52,7 @@ const Profile = () => {
   };
 
   return (
-    <Layout title={"Your Profile"}>
+    <>
       <div className="container dashboard-grid">
         <UserMenu />
         <div className="content-area">
@@ -123,7 +118,7 @@ const Profile = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };
 

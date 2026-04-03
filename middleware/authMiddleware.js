@@ -1,16 +1,19 @@
+//middleware/authMiddleware.js
+
 import JWT from "jsonwebtoken";
-import user_model from "../model/user_model.js";
+import user_model from "../models/userModel.js";
 //Protected route toke base
 export const requireSignIn = async (req, res, next) => {
   try {
     const decode = JWT.verify(
       req.headers.authorization,
-      process.env.JWT_SECRET
+      process.env.JWT_SECRET,
     );
     req.user = decode;
     next();
   } catch (error) {
     console.log(error);
+    res.status(401).send({ success: false, message: "Invalid token" });
   }
 };
 

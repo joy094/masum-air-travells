@@ -1,9 +1,9 @@
 //productController.js
 
 import slugify from "slugify";
-import productModel from "../model/productModel.js";
-import categoryModel from "../model/categoryModel.js"; // নিশ্চিত করুন এই ইম্পোর্টটি উপরে আছে
-import orderModel from "../model/orderModel.js";
+import productModel from "../models/productModel.js";
+import categoryModel from "../models/categoryModel.js"; // নিশ্চিত করুন এই ইম্পোর্টটি উপরে আছে
+import orderModel from "../models/orderModel.js";
 import fs from "fs";
 import JWT from "jsonwebtoken";
 import Fuse from "fuse.js"; // ফিউজ লাইব্রেরি ইম্পোর্ট

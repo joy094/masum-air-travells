@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import Layout from "./pages/Layout";
+
 
 const Redirect = ({ path = "login" }) => {
   const [count, setCount] = useState(5);
@@ -28,7 +28,7 @@ const Redirect = ({ path = "login" }) => {
   }, [count, navigate, location, path]);
 
   return (
-    <Layout title="Redirecting...">
+    < >
       <div
         className="redirect-container"
         style={{
@@ -75,7 +75,7 @@ const Redirect = ({ path = "login" }) => {
           </div>
         )}
       </div>
-    </Layout>
+    </>
   );
 };
 

@@ -9,6 +9,7 @@ import authRoutes from "./routes/authRoutes.js";
 import categoryRoutes from "./routes/categoryRoute.js";
 import productRoutes from "./routes/productRoute.js";
 import { requireSignIn } from "./middleware/authMiddleware.js";
+import donationRoutes from "./routes/donationRoutes.js"; // ডোনেশন রুট ইমপোর্ট করুন
 import cors from "cors";
 dotenv.config();
 const app = express();
@@ -27,6 +28,7 @@ connectDB();
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/category", categoryRoutes);
 app.use("/api/v1/product", productRoutes);
+app.use("/api/v1/donation", donationRoutes); // ডোনেশন রুট ব্যবহার করুন
 //get route
 
 app.get("/", (req, res) => {

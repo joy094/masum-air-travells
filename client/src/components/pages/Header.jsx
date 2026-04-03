@@ -1,115 +1,182 @@
-//src/components/pages/Header.jsx
-
-import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/auth";
-import { useCart } from "../../context/cart";
 import { toast } from "react-toastify";
 import axios from "axios";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import Search from "./Search";
-import "./Header.css"; // Header এর জন্য আলাদা CSS ফাইল
-
-//Header Components
+import "./Header.css";
+import QuickDonateModal from "./QuickDonateModal";
 
 const Header = () => {
   const [auth, setAuth] = useAuth();
-  const [cart] = useCart();
-  const [isOpen, setIsOpen] = useState(false); // মোবাইল মেনু স্ট্যাটাস
-  const [categories, setCategories] = useState([]); // ক্যাটাগরি স্টেট
+  const [showModal, setShowModal] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false); // সাইড মেনু স্টেট
+  const navigate = useNavigate();
 
-  // সব ক্যাটাগরি ডাটাবেজ থেকে আনার ফাংশন
-  const getAllCategory = async () => {
-    try {
-      const { data } = await axios.get("/api/v1/category/get-category");
-      if (data?.success) {
-        setCategories(data?.category);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    getAllCategory();
-  }, []);
-
+  // লগআউট ফাংশন
   const handleLogout = () => {
     setAuth({ ...auth, user: null, token: "" });
     localStorage.removeItem("auth");
-    toast.success("Logout successful");
+    toast.success("সফলভাবে লগআউট হয়েছে");
+    setIsMenuOpen(false);
+    navigate("/login");
   };
 
   return (
     <>
-      <nav>
-        <div className="logo">
-          <i className="fa-solid fa-hands-praying" />
-          SABEEL
+      <nav className="header-nav">
+        {/* বাম পাশে মেনু আইকন (মোবাইলের জন্য) */}
+        <div className="menu-toggle" onClick={() => setIsMenuOpen(true)}>
+          <i className="fa-solid fa-bars-staggered" />
         </div>
+
+        <Link to="/" className="logo">
+          <i className="fa-solid fa-hands-praying" /> SABEEL
+        </Link>
+
+        {/* ডেস্কটপ মেনু */}
         <ul className="nav-links">
           <li>
-            <a href="#home">হোম</a>
+            <NavLink to="/">হোম</NavLink>
+          </li>
+
+            <li>
+            <NavLink to="/contact">যোগাযোগ</NavLink>
           </li>
           <li>
-            <a href="#about">আমাদের সম্পর্কে</a>
+            <NavLink to="/about">আমাদের সম্পর্কে</NavLink>
           </li>
           <li>
-            <a href="#activities">কার্যক্রম</a>
+            <NavLink to="/activities">কার্যক্রম</NavLink>
           </li>
-          <li>
-            <a href="#gallery">গ্যালারি</a>
-          </li>
-          <li>
-            <a href="#blog">ব্লগ</a>
-          </li>
+          {auth?.user ? (
+            <li className="logout-btn-link" onClick={handleLogout}>
+              {" "}<i className="fa-solid fa-right-from-bracket"></i>লগআউট
+            </li>
+          ) : (
+            <li>
+              <NavLink to="/login">
+                <i className="fa-solid fa-user"></i>লগইন
+              </NavLink>
+            </li>
+          )}
+
         </ul>
-        <a href="#donation" className="btn-donate-main">
-          ডোনেশন
-        </a>
-        {/* Mobile Top Actions */}
-        <div className="top-actions">
-          <button className="icon-btn">
-            <i className="fa-solid fa-magnifying-glass" />
-          </button>
-          <button className="icon-btn">
-            <i className="fa-solid fa-bell" />
-            <span className="badge-dot" />
-          </button>
-          <button className="icon-btn">
-            <i className="fa-solid fa-user-circle" />
+
+        <div className="nav-right">
+          <button
+            onClick={() => setShowModal(true)}
+            className="btn-donate-main"
+          >
+            ডোনেশন
           </button>
         </div>
       </nav>
 
-      {/* Bottom Navigation (Mobile Only) */}
+      {/* --- বাম পাশের সাইড মেনু (Drawer) --- */}
+      <div className={`side-drawer ${isMenuOpen ? "open" : ""}`}>
+        <div
+          className="drawer-overlay"
+          onClick={() => setIsMenuOpen(false)}
+        ></div>
+        <div className="drawer-content">
+          <div className="drawer-header">
+            <h3>মেনু</h3>
+            <i
+              className="fa-solid fa-xmark"
+              onClick={() => setIsMenuOpen(false)}
+            ></i>
+          </div>
+          <ul className="drawer-links">
+            <li>
+              <Link to="/" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-home"></i>হোম
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-envelope"></i> যোগাযোগ
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-circle-info"></i>আমাদের সম্পর্কে
+              </Link>
+            </li>
+            <li>
+              <Link to="/activities" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-layer-group"></i>কার্যক্রম
+              </Link>
+            </li>
+            {auth?.user ? (
+              <li className="logout-btn-link" onClick={handleLogout}>
+                {" "}
+                <i className="fa-solid fa-right-from-bracket"></i>লগআউট
+              </li>
+            ) : (
+              <li>
+                <Link to="/login" onClick={() => setIsMenuOpen(false)}>
+                  <i className="fa-solid fa-user"></i>লগইন
+                </Link>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+
+      {/* --- Bottom Navigation --- */}
       <div className="bottom-nav">
-        <a href="#home" className="bottom-nav-item active">
+        <NavLink to="/" className="bottom-nav-item">
           <i className="fa-solid fa-house" />
           <span>হোম</span>
-        </a>
-        <a href="#activities" className="bottom-nav-item">
-          <i className="fa-solid fa-grid-2" />
+        </NavLink>
+        <NavLink to="/activities" className="bottom-nav-item">
           <i className="fa-solid fa-layer-group" />
           <span>কার্যক্রম</span>
-        </a>
-        <a href="#donation" className="bottom-nav-item donate-center">
-          <i
-            className="fa-solid fa-hand-holding-heart"
-            style={{ fontSize: "1.5rem" }}
-          />
-        </a>
-        <a href="#gallery" className="bottom-nav-item">
+        </NavLink>
+
+        <div
+          className="bottom-nav-item donate-center"
+          onClick={() => setShowModal(true)}
+        >
+          <div className="donate-circle">
+            <i className="fa-solid fa-hand-holding-heart" />
+          </div>
+          <span>দ্রুত দান</span>
+        </div>
+
+        <NavLink to="/gallery" className="bottom-nav-item">
           <i className="fa-solid fa-images" />
           <span>গ্যালারি</span>
-        </a>
-        <a href="#about" className="bottom-nav-item">
-          <i className="fa-solid fa-circle-info" />
-          <span>আমাদের</span>
-        </a>
+        </NavLink>
+
+        {/* ডান পাশে একাউন্ট বাটন */}
+        <NavLink
+          to={
+            auth?.user
+              ? auth.user.role === 1
+                ? "/dashboard/admin"
+                : "/dashboard/user"
+              : "/login"
+          }
+          className="bottom-nav-item"
+        >
+          {auth?.user ? (
+            <div className="user-initial-avatar">
+              {auth.user.name.charAt(0).toUpperCase()}
+            </div>
+          ) : (
+            <i className="fa-solid fa-circle-user" />
+          )}
+          <span>{auth?.user ? "প্রোফাইল" : "একাউন্ট"}</span>
+        </NavLink>
       </div>
+
+      <QuickDonateModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+      />
     </>
   );
 };
+
 export default Header;

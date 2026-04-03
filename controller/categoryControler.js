@@ -1,8 +1,7 @@
 //category controller
 
-import Category from "../model/categoryModel.js";
+import Category from "../models/categoryModel.js";
 import slugify from "slugify";
-
 
 // স্লাগ জেনারেট করার জন্য কাস্টম ফাংশন
 const generateSlug = (text) => {

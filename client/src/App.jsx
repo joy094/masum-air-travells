@@ -49,57 +49,47 @@ import CategoryProduct from "./components/pages/CategoryProduct"; // Category Pr
 
 import UpdateProduct from "./components/AdminRoute/UpdateProduct";
 import Products from "./components/AdminRoute/Products";
-
-// ================= PAGES =================
-
-// // About Page
-// const About = () => (
-//   <Layout>
-//     <div className="container">
-//       <h1>About Us</h1>
-//       <p>Your shop description goes here.</p>
-//     </div>
-//   </Layout>
-// );
-
-// ================= COMPONENTS =================
+import Activities from "./components/pages/Activities";
 
 // ================= MAIN APP COMPONENT =================
 
 const App = () => (
   <Routes>
-    <Route path="/" element={<Home />} />
-    {/* <Route path="/about" element={<About />} /> */}
-    <Route path="/register" element={<Register />} />
-    <Route path="/login" element={<Login />} />
-    <Route path="/fogot-password" element={<ForgotPassword />} />
-    <Route path="/search/:keyword" element={<Search />} />
+    {/* মেইন লেআউট দিয়ে সব রাউটকে ঘিরে ফেলা হলো */}
+    <Route path="/" element={<Layout />}>
+      {/* পাবলিক রাউটসমূহ */}
+      <Route index element={<Home />} />
+      <Route path="activities" element={<Activities />} />
+      
+      <Route path="register" element={<Register />} />
+      <Route path="login" element={<Login />} />
+      <Route path="forgot-password" element={<ForgotPassword />} />
+      <Route path="search/:keyword" element={<Search />} />
+      <Route path="cart" element={<CartPage />} />
+      <Route path="product/:slug" element={<ProductDetails />} />
+      <Route path="category/:slug" element={<CategoryProduct />} />
 
-    {/* Cart Route (Public Access) */}
-    <Route path="/cart" element={<CartPage />} />
-    <Route path="/product/:slug" element={<ProductDetails />} />
-    <Route path="/category/:slug" element={<CategoryProduct />} />
+      {/* ইউজার ড্যাশবোর্ড (Private) */}
+      <Route path="dashboard" element={<PrivateRoute />}>
+        <Route path="user" element={<Dashboard />} />
+        <Route path="user/profile" element={<Profile />} />
+        <Route path="user/orders" element={<Orders />} />
+      </Route>
 
-    {/* User Routes */}
-    <Route path="/dashboard" element={<PrivateRoute />}>
-      <Route path="user" element={<Dashboard />} />
-      <Route path="user/profile" element={<Profile />} />
-      <Route path="user/orders" element={<Orders />} />
+      {/* এডমিন ড্যাশবোর্ড (Admin) */}
+      <Route path="dashboard" element={<AdminRoute />}>
+        <Route path="admin" element={<AdminDashboard />} />
+        <Route path="admin/create-category" element={<CreateCategory />} />
+        <Route path="admin/products" element={<Products />} />
+        <Route path="admin/update-product/:slug" element={<UpdateProduct />} />
+        <Route path="admin/create-product" element={<CreateProduct />} />
+        <Route path="admin/users" element={<Users />} />
+        <Route path="admin/orders" element={<AdminOrders />} />
+      </Route>
+
+      {/* 404 Page */}
+      <Route path="*" element={<NotfoundPage />} />
     </Route>
-
-    {/* Admin Routes */}
-    <Route path="/dashboard" element={<AdminRoute />}>
-      <Route path="admin" element={<AdminDashboard />} />
-
-      <Route path="admin/create-category" element={<CreateCategory />} />
-      <Route path="admin/products" element={<Products />} />
-      <Route path="admin/update-product/:slug" element={<UpdateProduct />} />
-      <Route path="admin/create-product" element={<CreateProduct />} />
-      <Route path="admin/users" element={<Users />} />
-      <Route path="admin/orders" element={<AdminOrders />} />
-    </Route>
-
-    <Route path="*" element={<NotfoundPage />} />
   </Routes>
 );
 
