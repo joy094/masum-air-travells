@@ -6,7 +6,8 @@ import { useAuth } from "../../context/auth";
 import "./LoginPage.css";
 
 const Login = () => {
-  const [phone, setPhone] = useState("");
+  // ফোন এবং ইমেইল দুটোর জন্যই একটি কমন স্টেট
+  const [identifier, setIdentifier] = useState("");
   const [otp, setOtp] = useState("");
   const [step, setStep] = useState(1);
   const [auth, setAuth] = useAuth();
@@ -18,30 +19,32 @@ const Login = () => {
   const handleSendOtp = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.post("/api/v1/auth/send-otp", { phone });
+      // ব্যাকএন্ডে identifier হিসেবে ডাটা পাঠানো হচ্ছে
+      const { data } = await axios.post("/api/v1/auth/send-otp", {
+        identifier,
+      });
       if (data?.success) {
         toast.success(data.message);
         setStep(2);
       }
     } catch (error) {
-      // যদি ব্যাকএন্ড থেকে notRegistered: true আসে
       if (error.response?.data?.notRegistered) {
         toast.info(
-          "আপনার এই নম্বরটি নিবন্ধিত নয়। লগইন করতে প্রথমে অন্তত একবার 'দ্রুত দান' করুন, আপনার প্রোফাইল অটোমেটিক তৈরি হয়ে যাবে।",
+          "আপনার এই তথ্যটি নিবন্ধিত নয়। লগইন করতে প্রথমে অন্তত একবার 'দ্রুত দান' করুন, আপনার প্রোফাইল অটোমেটিক তৈরি হয়ে যাবে।",
           { autoClose: 8000, position: "top-center" },
         );
       } else {
-        toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
+        toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
       }
     }
   };
 
-  // ওটিপি ভেরিফাই লজিক (আগের মতই)
+  // ওটিপি ভেরিফাই লজিক
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
     try {
       const { data } = await axios.post("/api/v1/auth/verify-otp", {
-        phone,
+        identifier,
         otp,
       });
       if (data?.success) {
@@ -53,7 +56,6 @@ const Login = () => {
         });
         localStorage.setItem("auth", JSON.stringify(data));
 
-        // অ্যাডমিন হলে অ্যাডমিন ড্যাশবোর্ডে, নাহলে ইউজার ড্যাশবোর্ডে
         if (data?.user?.role === 1) {
           navigate("/dashboard/admin");
         } else {
@@ -61,7 +63,9 @@ const Login = () => {
         }
       }
     } catch (error) {
-      toast.error("ভুল ওটিপি, আবার চেষ্টা করুন");
+      toast.error(
+        error.response?.data?.message || "ভুল ওটিপি, আবার চেষ্টা করুন",
+      );
     }
   };
 
@@ -71,28 +75,28 @@ const Login = () => {
         <div className="login-header">
           <div className="icon-circle">
             <i
-              className={`fa-solid ${step === 1 ? "fa-mobile-screen-button" : "fa-shield-halved"}`}
+              className={`fa-solid ${step === 1 ? "fa-user-lock" : "fa-shield-halved"}`}
             ></i>
           </div>
           <h2>{step === 1 ? "লগইন করুন" : "ওটিপি যাচাই করুন"}</h2>
           <p>
             {step === 1
-              ? "আপনার ফোন নম্বর দিয়ে শুরু করুন"
-              : `${phone} নম্বরে পাঠানো কোডটি লিখুন`}
+              ? "আপনার ফোন বা ইমেইল দিয়ে শুরু করুন"
+              : `${identifier} এ পাঠানো কোডটি লিখুন`}
           </p>
         </div>
 
         {step === 1 ? (
           <form onSubmit={handleSendOtp} className="fade-in">
             <div className="input-field">
-              <label>ফোন নম্বর</label>
+              <label>ফোন নম্বর অথবা ইমেইল</label>
               <div className="input-wrapper">
-                <i className="fa-solid fa-phone"></i>
+                <i className="fa-solid fa-id-card"></i>
                 <input
                   type="text"
-                  placeholder="017XXXXXXXX"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="017XXXXXXXX / example@mail.com"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
                   required
                 />
               </div>
@@ -101,12 +105,11 @@ const Login = () => {
               ওটিপি পাঠান
             </button>
 
-            {/* নতুন ইউজারদের জন্য ইনফো নোট */}
             <div className="login-info-note">
               <i className="fa-solid fa-circle-info"></i>
               <p>
-                আমাদের এখানে আলাদা রেজিস্ট্রেশন করার প্রয়োজন নেই। প্রথমবার
-                <b> 'দ্রুত দান'</b> করলেই আপনার প্রোফাইল তৈরি হয়ে যাবে।
+                আমাদের এখানে আলাদা রেজিস্ট্রেশন করার প্রয়োজন নেই। প্রথমবার
+                <b> 'দ্রুত দান'</b> করলেই আপনার প্রোফাইল তৈরি হয়ে যাবে।
               </p>
             </div>
           </form>
@@ -130,7 +133,7 @@ const Login = () => {
               ভেরিফাই করুন
             </button>
             <p className="resend-text" onClick={() => setStep(1)}>
-              ভুল নম্বর? পরিবর্তন করুন
+              ভুল তথ্য? পরিবর্তন করুন
             </p>
           </form>
         )}

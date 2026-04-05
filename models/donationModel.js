@@ -1,23 +1,25 @@
-
-// ================== DONATION MODEL ==================
-
-
 import mongoose from "mongoose";
 
 const donationSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.ObjectId,
-      ref: "users", // যদি লগইন করা ইউজার হয়, তার আইডি থাকবে
+      ref: "users",
     },
     name: {
       type: String,
       required: [true, "নাম প্রদান করা আবশ্যক"],
       trim: true,
     },
+    // ফোন নম্বর এখন আর বাধ্যতামূলক নয়, কারণ ইউজার ইমেইল দিতে পারে
     phone: {
       type: String,
-      required: [true, "ফোন নাম্বার আবশ্যক"],
+      // required: true সরিয়ে দেওয়া হলো
+    },
+    // নতুন ইমেইল ফিল্ড যোগ করা হলো (ঐচ্ছিক)
+    email: {
+      type: String,
+      trim: true,
     },
     amount: {
       type: Number,
@@ -33,24 +35,24 @@ const donationSchema = new mongoose.Schema(
         "মসজিদ ফান্ড",
         "ত্রাণ",
         "অন্যান্য",
-      ], // আপনার ড্রপডাউন অপশন অনুযায়ী
+      ],
     },
     paymentMethod: {
       type: String,
-      default: "Manual/Testing", // পরবর্তীতে bKash, Nagad ইত্যাদি হবে
+      default: "Manual",
     },
     status: {
       type: String,
-      default: "Pending", // পেমেন্ট ভেরিফাই হওয়ার আগ পর্যন্ত পেন্ডিং থাকবে
-      enum: ["Pending", "Success", "Failed"],
+      default: "Pending",
+      enum: ["Pending", "Success", "Failed", "Cancelled"], // "Cancelled" যোগ করা হলো অ্যাডমিন প্যানেলের সাথে মিল রাখতে
     },
     transactionId: {
-      type: String, // পেমেন্ট গেটওয়ের জন্য প্রয়োজনীয়
+      type: String,
       unique: true,
-      sparse: true, // এটি নাল ভ্যালু এলাউ করবে কিন্তু ইউনিক হতে হবে
+      sparse: true,
     },
   },
-  { timestamps: true }, // এতে ডোনেশন দেওয়ার সময় এবং তারিখ অটোমেটিক সেভ হবে
+  { timestamps: true },
 );
 
 export default mongoose.model("Donation", donationSchema);

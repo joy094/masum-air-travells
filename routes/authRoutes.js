@@ -11,40 +11,47 @@ const router = express.Router();
 //          CONTROLLER LOGIC
 // ==========================================
 // ১. ওটিপি পাঠানো (শুধুমাত্র নিবন্ধিত ইউজারদের জন্য)
+
 export const sendOTPController = async (req, res) => {
   try {
-    const { phone } = req.body;
-    if (!phone) return res.status(400).send({ message: "ফোন নম্বর প্রয়োজন" });
+    const { identifier } = req.body; // identifier = ফোন নম্বর অথবা ইমেইল
+    if (!identifier)
+      return res.status(400).send({ message: "ফোন বা ইমেইল প্রয়োজন" });
 
-    // ১. চেক করা: এই নম্বর দিয়ে আগে কেউ ডোনেট করেছে কি না (ইউজার আছে কি না)
-    let user = await userModel.findOne({ phone });
+    // ১. চেক করা: ফোন অথবা ইমেইল দিয়ে ইউজার নিবন্ধিত কি না
+    let user = await userModel.findOne({
+      $or: [{ phone: identifier }, { email: identifier }],
+    });
 
     if (!user) {
-      // যদি ইউজার না থাকে, তবে ওটিপি না পাঠিয়ে এরর পাঠানো
       return res.status(404).send({
         success: false,
-        message: "আপনার এই নম্বরটি নিবন্ধিত নয়।",
-        notRegistered: true, // ফ্রন্টএন্ডে বিশেষ ওয়ার্নিং দেখানোর জন্য
+        message: "আপনার এই তথ্যটি নিবন্ধিত নয়।",
+        notRegistered: true,
       });
     }
 
-    // ২. ওটিপি জেনারেট করা (যেহেতু ইউজার পাওয়া গেছে)
+    // ২. ৪ ডিজিটের ওটিপি জেনারেট করা
     const otp = Math.floor(1000 + Math.random() * 9000).toString();
     const otpExpires = new Date(Date.now() + 10 * 60 * 1000); // ১০ মিনিট মেয়াদ
 
-    // ওটিপি আপডেট করা (এখানে আর upsert লাগবে না)
     user.otp = otp;
     user.otpExpires = otpExpires;
     await user.save();
 
-    // টেস্টিং পারপাস: কনসোলে ওটিপি প্রিন্ট
+    // ৩. ওটিপি পাঠানো (লজিক)
     console.log(`---------------------------`);
-    console.log(`SABEEL LOGIN OTP FOR ${phone}: ${otp}`);
+    console.log(`SABEEL LOGIN OTP FOR ${identifier}: ${otp}`);
     console.log(`---------------------------`);
+
+    // এখানে আপনি Nodemailer ব্যবহার করে ইমেইলে ওটিপি পাঠাতে পারেন (যদি ইউজার ইমেইল দিয়ে লগইন করে)
+    // if(identifier.includes('@')) { await sendEmailOTP(identifier, otp); }
 
     res.status(200).send({
       success: true,
-      message: "আপনার ফোনে ৪ ডিজিটের ওটিপি পাঠানো হয়েছে",
+      message: identifier.includes("@")
+        ? "আপনার ইমেইলে ওটিপি পাঠানো হয়েছে"
+        : "আপনার ফোনে ওটিপি পাঠানো হয়েছে",
     });
   } catch (error) {
     console.log(error);
@@ -55,17 +62,24 @@ export const sendOTPController = async (req, res) => {
 };
 
 // ২. ওটিপি ভেরিফাই করে লগইন (আগের মতোই থাকবে)
+
 export const verifyOTPController = async (req, res) => {
   try {
-    const { phone, otp } = req.body;
-    const user = await userModel.findOne({ phone, otp });
+    const { identifier, otp } = req.body; // identifier = ফোন বা ইমেইল
+
+    const user = await userModel.findOne({
+      $or: [{ phone: identifier }, { email: identifier }],
+      otp,
+    });
 
     if (!user || user.otpExpires < Date.now()) {
-      return res
-        .status(400)
-        .send({ success: false, message: "ওটিপি ভুল বা মেয়াদ শেষ" });
+      return res.status(400).send({
+        success: false,
+        message: "ওটিপি ভুল বা মেয়াদ শেষ",
+      });
     }
 
+    // ওটিপি ব্যবহার হয়ে গেলে মুছে ফেলা
     user.otp = undefined;
     user.otpExpires = undefined;
     await user.save();
@@ -81,6 +95,7 @@ export const verifyOTPController = async (req, res) => {
         _id: user._id,
         name: user.name,
         phone: user.phone,
+        email: user.email, // ইমেইল রেসপন্সে যোগ করা হলো
         role: user.role,
       },
       token,

@@ -1,5 +1,3 @@
-// src/components/pages/QuickDonateModal.jsx
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -12,16 +10,17 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [identifier, setIdentifier] = useState(""); // ফোন বা ইমেইলের জন্য কমন স্টেট
   const [amount, setAmount] = useState("");
   const [fund, setFund] = useState("সাদাকাহ");
   const [loading, setLoading] = useState(false);
 
-  // ইউজার লগইন থাকলে তার ডাটা দিয়ে স্টেট আপডেট করে রাখা
+  // ইউজার লগইন থাকলে তার ডাটা দিয়ে স্টেট সিঙ্ক করা
   useEffect(() => {
     if (auth?.user) {
       setName(auth.user.name);
-      setPhone(auth.user.phone);
+      // ইউজার যা দিয়ে লগইন করেছে (ফোন বা ইমেইল) সেটিই আইডেন্টিফায়ার হিসেবে থাকবে
+      setIdentifier(auth.user.phone || auth.user.email || "");
     }
   }, [auth?.user, isOpen]);
 
@@ -32,10 +31,13 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
     try {
       setLoading(true);
 
-      // আমরা নিশ্চিত হচ্ছি যে লগইন থাকলে যেন লগইন করা তথ্যই যায়
       const donationData = {
+        // লগইন থাকলে প্রোফাইলের নাম, না থাকলে ইনপুট বক্সের নাম
         name: auth?.user ? auth.user.name : name,
-        phone: auth?.user ? auth.user.phone : phone,
+        // লগইন থাকলে প্রোফাইলের ফোন/ইমেইল, না থাকলে ইনপুটের আইডেন্টিফায়ার
+        identifier: auth?.user
+          ? auth.user.phone || auth.user.email
+          : identifier,
         amount,
         fund,
       };
@@ -46,7 +48,7 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
       );
 
       if (data?.success) {
-        // যদি গেস্ট হয় এবং নতুন টোকেন আসে, তবেই অটো-লগইন হবে
+        // অটো-লগইন লজিক (যদি নতুন গেস্ট হয়)
         if (!auth?.token && data?.token) {
           setAuth({
             ...auth,
@@ -60,17 +62,16 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
 
         // ইনপুট রিসেট
         setAmount("");
-        setFund("সাদাকাহ");
         if (!auth?.user) {
           setName("");
-          setPhone("");
+          setIdentifier("");
         }
 
         onClose();
         navigate("/dashboard/user");
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
+      toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
     } finally {
       setLoading(false);
     }
@@ -107,34 +108,39 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
               <option value="অন্যান্য">অন্যান্য</option>
             </select>
           </div>
-
-          {/* লগইন না থাকলে এই দুটি ফিল্ড দেখাবে */}
+          {/* ইউজার লগইন না থাকলে নাম এবং আইডি ইনপুট দেখাবে */}
           {!auth?.user && (
             <>
-              <input
-                type="text"
-                placeholder="আপনার নাম"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-              <input
-                type="number"
-                placeholder="ফোন নাম্বার"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                required
-              />
+              <div className="form-group">
+                <input
+                  type="text"
+                  placeholder="আপনার নাম"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <input
+                  type="text"
+                  placeholder="ফোন নম্বর অথবা ইমেইল"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  required
+                />
+              </div>
             </>
           )}
 
-          <input
-            type="number"
-            placeholder="টাকার পরিমাণ (৳)"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            required
-          />
+          <div className="form-group">
+            <input
+              type="number"
+              placeholder="টাকার পরিমাণ (৳)"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              required
+            />
+          </div>
 
           <button
             type="submit"

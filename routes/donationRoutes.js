@@ -15,59 +15,67 @@ const router = express.Router();
 
 const createDonationController = async (req, res) => {
   try {
-    const { name, phone, amount, fund, paymentMethod, transactionId } =
+    const { name, identifier, amount, fund, paymentMethod, transactionId } =
       req.body;
 
     // ১. ভ্যালিডেশন
-    if (!name || !phone || !amount || !fund) {
+    if (!name || !identifier || !amount || !fund) {
       return res.status(400).send({
         success: false,
-        message: "সবগুলো ঘর পূরণ করুন",
+        message: "নাম, পরিমাণ এবং ফোন/ইমেইল প্রদান করুন",
       });
     }
 
-    // ২. ইউজার চেক করা (ফোন নম্বর দিয়ে)
-    let user = await User.findOne({ phone });
+    // ২. চেক করা ইউজার কি ইমেইল দিয়েছে নাকি ফোন নম্বর
+    const isEmail = identifier.includes("@");
+    const query = isEmail ? { email: identifier } : { phone: identifier };
 
-    // ৩. যদি ইউজার না থাকে, তবে নতুন ইউজার তৈরি করা (Auto-Signup)
+    // ৩. ডাটাবেজে ইউজার খোঁজা
+    let user = await User.findOne(query);
+
+    // ৪. যদি ইউজার না থাকে, তবে নতুন ইউজার তৈরি করা (Auto-Signup)
     if (!user) {
       user = await new User({
         name,
-        phone,
-        // যেহেতু ওটিপি সিস্টেম হবে, পাসওয়ার্ড ফিল্ডে একটি র‍্যান্ডম ভ্যালু দিচ্ছি
+        [isEmail ? "email" : "phone"]: identifier,
+        // ফোন নম্বর না থাকলে একটি ডিফল্ট ভ্যালু বা ইমেইল থেকে কিছু রাখা যেতে পারে
+        // তবে আপনার মডেলে ফোন required থাকলে, ইমেইল ইউজারদের জন্য একটি ইউনিক স্ট্রিং জেনারেট করা ভালো
+        //  phone: isEmail ? `EM-${Date.now()}` : identifier,
         password: Math.random().toString(36).slice(-8),
         address: "Not provided",
       }).save();
     }
 
-    // ৪. ডোনেশন ডাটা তৈরি
+    // ৫. ডোনেশন ডাটা তৈরি
     const newDonation = await new Donation({
-      user: user._id, // আপনার মডেল অনুযায়ী এটি 'user' হবে (userId নয়)
+      user: user._id,
       name,
-      phone,
+      // আপনার ডোনেশন মডেলে যদি ফোন এবং ইমেইল আলাদা ফিল্ড থাকে
+      phone: user.phone,
+      email: user.email || "",
       amount,
       fund,
       paymentMethod: paymentMethod || "Manual",
       transactionId,
       status: "Pending",
-      isGuest: true,
     }).save();
 
-    // ৫. অটো-লগইন এর জন্য JWT টোকেন তৈরি
+    // ৬. অটো-লগইন এর জন্য JWT টোকেন তৈরি
     const token = await JWT.sign({ _id: user._id }, process.env.JWT_SECRET, {
       expiresIn: "7d",
     });
 
     res.status(201).send({
       success: true,
-      message: "ডোনেশন সফল হয়েছে এবং আপনার প্রোফাইল তৈরি হয়েছে।",
+      message: "ডোনেশন সফল হয়েছে এবং প্রোফাইল আপডেট হয়েছে।",
       user: {
         _id: user._id,
         name: user.name,
         phone: user.phone,
+        email: user.email,
         role: user.role,
       },
-      token, // এই টোকেনটি ফ্রন্টএন্ডে পাঠিয়ে দিলাম
+      token,
       donation: newDonation,
     });
   } catch (error) {
@@ -80,34 +88,33 @@ const createDonationController = async (req, res) => {
   }
 };
 
-// ইউজারের ফোন নম্বর দিয়ে ডোনেশন হিস্ট্রি দেখা
-const getDonationByPhoneController = async (req, res) => {
+// ইউজারের ডোনেশন হিস্ট্রি দেখার ডাইনামিক কন্ট্রোলার
+export const getDonationHistoryController = async (req, res) => {
   try {
-    const { phone } = req.params;
-    const donations = await Donation.find({ phone }).sort({ createdAt: -1 });
+    const { identifier } = req.params; // এখানে 'identifier' হিসেবে ফোন বা ইমেইল আসবে
+
+    // লজিক: যদি identifier-এ @ থাকে তবে ইমেইল দিয়ে খুঁজবে, না থাকলে ফোন দিয়ে
+    const isEmail = identifier.includes("@");
+    const query = isEmail ? { email: identifier } : { phone: identifier };
+
+    const donations = await donationModel.find(query).sort({ createdAt: -1 });
 
     if (!donations || donations.length === 0) {
       return res.status(404).send({
         success: false,
-        message: "এই নম্বরে কোনো ডোনেশন পাওয়া যায়নি",
+        message: "কোনো ডোনেশন পাওয়া যায়নি",
       });
     }
 
     res.status(200).send({
       success: true,
-      count: donations.length,
       donations,
     });
   } catch (error) {
     console.log(error);
-    res.status(500).send({
-      success: false,
-      message: "তথ্য আনতে সমস্যা হয়েছে",
-      error,
-    });
+    res.status(500).send({ success: false, message: "তথ্য আনতে সমস্যা হয়েছে" });
   }
 };
-
 // --- Admin Stats Controller ---
 
 // export const getAdminStatsController = async (req, res) => {
@@ -146,7 +153,7 @@ export const getAdminStatsController = async (req, res) => {
     const page = parseInt(req.query.page) || 1;
     const limit = 20;
     const skip = (page - 1) * limit;
-    
+
     // ফ্রন্টএন্ড থেকে আসা নতুন প্যারামিটারগুলো ধরুন
     const { search = "", date = "", fund = "All" } = req.query;
 
@@ -173,13 +180,15 @@ export const getAdminStatsController = async (req, res) => {
       start.setHours(0, 0, 0, 0); // ওই দিনের শুরু
       const end = new Date(date);
       end.setHours(23, 59, 59, 999); // ওই দিনের শেষ
-      
+
       searchQuery.createdAt = { $gte: start, $lte: end };
     }
 
     // সার্চ অনুযায়ী ফিল্টার করা ডাটা গণনা ও ফেচ করা
-    const totalFilteredDonations = await donationModel.countDocuments(searchQuery);
-    const allDonations = await donationModel.find(searchQuery)
+    const totalFilteredDonations =
+      await donationModel.countDocuments(searchQuery);
+    const allDonations = await donationModel
+      .find(searchQuery)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
@@ -210,7 +219,9 @@ export const getAdminStatsController = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
-    res.status(500).send({ success: false, message: "সার্ভারে সমস্যা হয়েছে", error });
+    res
+      .status(500)
+      .send({ success: false, message: "সার্ভারে সমস্যা হয়েছে", error });
   }
 };
 
@@ -234,7 +245,7 @@ export const updateDonationStatusController = async (req, res) => {
 
 // --- Routes ---
 router.post("/create-donation", createDonationController);
-router.get("/get-history/:phone", getDonationByPhoneController);
+router.get("/get-history/:identifier", getDonationHistoryController);
 
 // Admin route to get stats
 router.get("/admin/stats", requireSignIn, isAdmin, getAdminStatsController);

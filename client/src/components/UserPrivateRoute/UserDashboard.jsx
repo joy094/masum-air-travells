@@ -1,5 +1,3 @@
-// src/components/UserPrivateRoute/UserDashboard.jsx
-
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../../context/auth";
 import axios from "axios";
@@ -10,11 +8,14 @@ const UserDashboard = () => {
   const [donations, setDonations] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // ইউজারের ডোনেশন হিস্ট্রি আনার ফাংশন
+  // ১. ডাইনামিক আইডেন্টিফায়ার (ফোন অথবা ইমেইল)
+  const identifier = auth?.user?.phone || auth?.user?.email;
+
   const getDonations = async () => {
     try {
+      // ব্যাকএন্ডে আমরা এখন জাস্ট আইডেন্টিফায়ার পাঠাবো
       const { data } = await axios.get(
-        `/api/v1/donation/get-history/${auth?.user?.phone}`,
+        `/api/v1/donation/get-history/${identifier}`,
       );
       if (data?.success) {
         setDonations(data.donations);
@@ -27,16 +28,14 @@ const UserDashboard = () => {
   };
 
   useEffect(() => {
-    if (auth?.user?.phone) getDonations();
-  }, [auth?.user?.phone]);
+    if (identifier) getDonations();
+  }, [identifier]);
 
-  // মোট কত টাকা দান করেছে তার হিসাব
   const totalAmount = donations.reduce((acc, curr) => acc + curr.amount, 0);
 
   return (
     <div className="dashboard-container">
       <div className="dashboard-wrapper">
-        {/* কাস্টম হেডার সেকশন */}
         <div className="welcome-banner">
           <div className="user-info-top">
             <div className="avatar-circle">
@@ -44,12 +43,15 @@ const UserDashboard = () => {
             </div>
             <div className="welcome-text">
               <h2>আস-সালামু আলাইকুম, {auth?.user?.name}</h2>
-              <p>আপনার প্রোফাইলে স্বাগতম। আপনার ফোন: {auth?.user?.phone}</p>
+              {/* এখানেও লেখাটি ডাইনামিক করে দিলাম */}
+              <p>
+                আপনার নিবন্ধিত {auth?.user?.email ? "ইমেইল" : "ফোন নম্বর"}:{" "}
+                <b>{identifier}</b>
+              </p>
             </div>
           </div>
         </div>
 
-        {/* স্ট্যাটাস কার্ড সেকশন */}
         <div className="stats-grid">
           <div className="stat-card gold-border">
             <i className="fa-solid fa-hand-holding-dollar"></i>
@@ -76,11 +78,10 @@ const UserDashboard = () => {
           </div>
         </div>
 
-        {/* রিসেন্ট ডোনেশন টেবিল */}
         <div className="history-section">
           <div className="history-header">
             <h3>সাম্প্রতিক দানের ইতিহাস</h3>
-            <button className="view-all-btn">সব দেখুন</button>
+            {/* আপনি চাইলে এখানে ফিল্টার বা ডাউনলোড বাটন দিতে পারেন */}
           </div>
 
           <div className="table-responsive">
@@ -108,7 +109,11 @@ const UserDashboard = () => {
                         <span
                           className={`status-badge ${d.status.toLowerCase()}`}
                         >
-                          {d.status === "Pending" ? "পেন্ডিং" : "সফল"}
+                          {d.status === "Pending"
+                            ? "পেন্ডিং"
+                            : d.status === "Success"
+                              ? "সফল"
+                              : "বাতিল"}
                         </span>
                       </td>
                     </tr>

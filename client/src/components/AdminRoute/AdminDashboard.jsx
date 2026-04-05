@@ -1,3 +1,5 @@
+//src/components/AdminRoute/AdminDashboard.jsx
+
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useAuth } from "../../context/auth";
@@ -23,6 +25,10 @@ const AdminDashboard = () => {
   const [search, setSearch] = useState("");
   const [dateFilter, setDateFilter] = useState("");
   const [fundFilter, setFundFilter] = useState("All");
+
+  // ইউজারের লগইন তথ্য থেকে আইডেন্টিফায়ার বের করা (ফোন বা ইমেইল)
+  const userIdentifier = auth?.user?.email || auth?.user?.phone || "তথ্য নেই";
+  const identifierType = auth?.user?.email ? "ইমেইল" : "ফোন নম্বর";
 
   // ডাটা নিয়ে আসা (সব ফিল্টারসহ সরাসরি ব্যাকএন্ড থেকে)
   const getAdminStats = async () => {
@@ -83,9 +89,9 @@ const AdminDashboard = () => {
     <div className="admin-container">
       <div className="admin-header">
         <div className="title-section">
-          <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
-          <p>সবিল আল-খায়ের ডোনেশন রিপোর্ট ম্যানেজমেন্ট</p>
-        </div>
+  <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
+  <p>লগইন করা আছে: <b>{userIdentifier}</b> ({identifierType})</p>
+</div>
         <button className="export-btn" onClick={exportToExcel}>
           <i className="fa-solid fa-file-excel"></i> এক্সেল রিপোর্ট ডাউনলোড
         </button>
@@ -135,7 +141,8 @@ const AdminDashboard = () => {
               <tr>
                 <th>তারিখ</th>
                 <th>দাতা</th>
-                <th>ফোন</th>
+                {/* হেডারে ডাইনামিক লেখা */}
+                <th>ফোন / ইমেইল</th>
                 <th>পরিমাণ</th>
                 <th>খাত</th>
                 <th>স্ট্যাটাস</th>
@@ -144,36 +151,39 @@ const AdminDashboard = () => {
             </thead>
             <tbody>
               {donations?.map((d) => (
-                <tr key={d._id}>
-                  <td>{new Date(d.createdAt).toLocaleDateString("bn-BD")}</td>
-                  <td>
-                    <b>{d.name}</b>
-                  </td>
-                  <td>{d.phone}</td>
-                  <td>৳{d.amount}</td>
-                  <td>
-                    <span className="fund-tag">{d.fund}</span>
-                  </td>
-                  <td>
-                    <span className={`status-badge ${d.status.toLowerCase()}`}>
-                      {d.status}
-                    </span>
-                  </td>
-                  <td>
-                    <select
-                      value={d.status}
-                      onChange={(e) =>
-                        handleStatusUpdate(d._id, e.target.value)
-                      }
-                      className="status-select"
-                    >
-                      <option value="Pending">পেন্ডিং</option>
-                      <option value="Success">সফল</option>
-                      <option value="Cancelled">বাতিল</option>
-                    </select>
-                  </td>
-                </tr>
-              ))}
+  <tr key={d._id}>
+    <td>{new Date(d.createdAt).toLocaleDateString("bn-BD")}</td>
+    <td>
+      <b>{d.name}</b>
+    </td>
+    
+    {/* এখানে লজিকটি খেয়াল করুন: EM- থাকলে ইমেইল দেখাবে, নাহলে ফোন */}
+    <td>
+      {d.phone?.startsWith("EM-") ? d.email : d.phone || d.email}
+    </td>
+
+    <td className="amount-col">৳{d.amount}</td>
+    <td>
+      <span className="fund-tag">{d.fund}</span>
+    </td>
+    <td>
+      <span className={`status-badge ${d.status.toLowerCase()}`}>
+        {d.status === "Success" ? "সফল" : d.status === "Pending" ? "পেন্ডিং" : "বাতিল"}
+      </span>
+    </td>
+    <td>
+      <select
+        value={d.status}
+        onChange={(e) => handleStatusUpdate(d._id, e.target.value)}
+        className="status-select"
+      >
+        <option value="Pending">পেন্ডিং</option>
+        <option value="Success">সফল</option>
+        <option value="Cancelled">বাতিল</option>
+      </select>
+    </td>
+  </tr>
+))}
             </tbody>
           </table>
         </div>
