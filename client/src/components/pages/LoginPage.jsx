@@ -46,12 +46,22 @@ const Login = () => {
       });
       if (data?.success) {
         toast.success(data.message);
-        setAuth({ ...auth, user: data.user, token: data.token });
+        setAuth({
+          ...auth,
+          user: data.user,
+          token: data.token,
+        });
         localStorage.setItem("auth", JSON.stringify(data));
-        navigate(location.state || "/dashboard/user");
+
+        // অ্যাডমিন হলে অ্যাডমিন ড্যাশবোর্ডে, নাহলে ইউজার ড্যাশবোর্ডে
+        if (data?.user?.role === 1) {
+          navigate("/dashboard/admin");
+        } else {
+          navigate(location.state || "/dashboard/user");
+        }
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || "ভুল ওটিপি");
+      toast.error("ভুল ওটিপি, আবার চেষ্টা করুন");
     }
   };
 

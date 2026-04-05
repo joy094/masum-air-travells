@@ -60,7 +60,7 @@ const App = () => (
       {/* পাবলিক রাউটসমূহ */}
       <Route index element={<Home />} />
       <Route path="activities" element={<Activities />} />
-      
+
       <Route path="register" element={<Register />} />
       <Route path="login" element={<Login />} />
       <Route path="forgot-password" element={<ForgotPassword />} />
@@ -70,15 +70,15 @@ const App = () => (
       <Route path="category/:slug" element={<CategoryProduct />} />
 
       {/* ইউজার ড্যাশবোর্ড (Private) */}
-      <Route path="dashboard" element={<PrivateRoute />}>
-        <Route path="user" element={<Dashboard />} />
+      <Route path="dashboard/user" element={<PrivateRoute />}>
+        <Route path="" element={<Dashboard />} />
         <Route path="user/profile" element={<Profile />} />
         <Route path="user/orders" element={<Orders />} />
       </Route>
 
       {/* এডমিন ড্যাশবোর্ড (Admin) */}
-      <Route path="dashboard" element={<AdminRoute />}>
-        <Route path="admin" element={<AdminDashboard />} />
+      <Route path="dashboard/admin" element={<AdminRoute />}>
+        <Route path="" element={<AdminDashboard />} />
         <Route path="admin/create-category" element={<CreateCategory />} />
         <Route path="admin/products" element={<Products />} />
         <Route path="admin/update-product/:slug" element={<UpdateProduct />} />

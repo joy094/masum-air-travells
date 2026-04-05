@@ -1,61 +1,101 @@
-/* Admin Menu Sidebar Style */
-.admin-menu-container {
-  background-color: #fff;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  height: fit-content;
+.admin-container {
+  padding: 30px 5%;
+  background: #f4f7f6;
+  min-height: 100vh;
 }
 
-.menu-title {
-  background-color: #333;
-  color: #fff;
-  padding: 15px;
-  font-size: 1.2rem;
-  text-align: center;
-  margin: 0;
-}
-
-.list-group {
+.admin-header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
 }
 
-.menu-item {
-  padding: 15px 20px;
-  text-decoration: none;
-  color: #555;
-  font-weight: 500;
-  border-bottom: 1px solid #eee;
-  transition: all 0.3s ease;
-  display: block;
+.title-section h1 {
+  color: #004d40;
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+.title-section p {
+  color: #666;
+  font-size: 0.9rem;
 }
 
-.menu-item:last-child {
-  border-bottom: none;
+.export-btn {
+  background: #1d6f42; /* Excel Green */
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
 }
 
-/* Hover Effect */
-.menu-item:hover {
-  background-color: #fff5f3; /* Light tomato tint */
-  color: #ff6347; /* Tomato color */
-  padding-left: 25px; /* Slight sliding animation */
+.export-btn:hover {
+  background: #145a32;
+  transform: translateY(-2px);
 }
 
-/* Active Menu Style */
-.menu-item.active {
-  background-color: #ff6347;
-  color: #fff;
+/* Stats Grid */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
 }
 
-.menu-item.active:hover {
-  color: #fff;
-  padding-left: 20px;
+.stat-item {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
 }
 
-/* Responsive adjustment */
-@media (max-width: 768px) {
-  .admin-menu-container {
-    margin-bottom: 20px;
-  }
+.stat-item i {
+  font-size: 2.5rem;
+  color: #004d40;
+  opacity: 0.2;
 }
+.stat-item h3 {
+  font-size: 1.8rem;
+  margin-top: 5px;
+  color: #333;
+}
+.stat-item span {
+  color: #888;
+  font-size: 0.95rem;
+}
+
+/* Fund Grid */
+.fund-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.fund-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.fund-box h4 {
+  color: #004d40;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+.fund-box p {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #d4af37;
+} /* Gold color for money */

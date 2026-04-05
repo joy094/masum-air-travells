@@ -70,6 +70,120 @@
   margin-bottom: 0;
 }
 
+.donation-table-container {
+  margin-top: 40px;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  background: #f8fbf9;
+  padding: 15px;
+  text-align: left;
+  border-bottom: 2px solid #edf2f0;
+  color: #555;
+}
+
+.admin-table td {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.amount-col {
+  font-weight: bold;
+  color: #1d6f42;
+}
+
+.fund-tag {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.status-badge.success {
+  background: #c8e6c9;
+  color: #256029;
+}
+.status-badge.pending {
+  background: #feedaf;
+  color: #8a5340;
+}
+
+.status-select {
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.filter-container {
+  display: flex;
+  gap: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  align-items: flex-end;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-box label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #5a5c69;
+}
+
+.filter-input,
+.filter-select {
+  padding: 10px;
+  border: 1px solid #d1d3e2;
+  border-radius: 5px;
+  outline: none;
+}
+
+.reset-btn {
+  background: #e74a3b;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reset-btn:hover {
+  background: #c0392b;
+}
+
 /* --- Responsive --- */
 @media (max-width: 992px) {
   .admin-dashboard-grid {

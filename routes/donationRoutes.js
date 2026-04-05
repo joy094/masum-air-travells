@@ -4,6 +4,10 @@ import express from "express";
 import Donation from "../models/donationModel.js";
 import User from "../models/userModel.js";
 import JWT from "jsonwebtoken"; // টোকেনের জন্য এটি প্রয়োজন
+import { requireSignIn } from "../middleware/authMiddleware.js"; // আপনার মিডলওয়্যার পাথ অনুযায়ী
+import { isAdmin } from "../middleware/authMiddleware.js";
+import donationModel from "../models/donationModel.js";
+import userModel from "../models/userModel.js";
 
 const router = express.Router();
 
@@ -11,13 +15,14 @@ const router = express.Router();
 
 const createDonationController = async (req, res) => {
   try {
-    const { name, phone, amount, fund, paymentMethod, transactionId } = req.body;
+    const { name, phone, amount, fund, paymentMethod, transactionId } =
+      req.body;
 
     // ১. ভ্যালিডেশন
     if (!name || !phone || !amount || !fund) {
-      return res.status(400).send({ 
-        success: false, 
-        message: "সবগুলো ঘর পূরণ করুন" 
+      return res.status(400).send({
+        success: false,
+        message: "সবগুলো ঘর পূরণ করুন",
       });
     }
 
@@ -30,7 +35,7 @@ const createDonationController = async (req, res) => {
         name,
         phone,
         // যেহেতু ওটিপি সিস্টেম হবে, পাসওয়ার্ড ফিল্ডে একটি র‍্যান্ডম ভ্যালু দিচ্ছি
-        password: Math.random().toString(36).slice(-8), 
+        password: Math.random().toString(36).slice(-8),
         address: "Not provided",
       }).save();
     }
@@ -103,8 +108,130 @@ const getDonationByPhoneController = async (req, res) => {
   }
 };
 
+// --- Admin Stats Controller ---
+
+// export const getAdminStatsController = async (req, res) => {
+//   try {
+//     const totalDonations = await donationModel.countDocuments();
+//     const allDonations = await donationModel.find().sort({ createdAt: -1 });
+
+//     // এগ্রিগেশন ব্যবহার করে তহবিল ভিত্তিক মোট টাকার হিসাব
+//     const fundWise = await donationModel.aggregate([
+//       { $group: { _id: "$fund", total: { $sum: "$amount" } } },
+//     ]);
+
+//     const totalAmountResult = await donationModel.aggregate([
+//       { $group: { _id: null, total: { $sum: "$amount" } } },
+//     ]);
+
+//     const totalUsers = await userModel.countDocuments();
+
+//     res.status(200).send({
+//       success: true,
+//       stats: {
+//         totalDonations,
+//         totalAmount: totalAmountResult[0]?.total || 0,
+//         totalUsers,
+//         fundWise,
+//       },
+//       allDonations, // এটি এক্সেল এক্সপোর্টের জন্য কাজে লাগবে
+//     });
+//   } catch (error) {
+//     res.status(500).send({ success: false, error });
+//   }
+// };
+
+export const getAdminStatsController = async (req, res) => {
+  try {
+    // ফ্রন্টএন্ড থেকে page এবং search প্যারামিটার নেওয়া
+    const page = parseInt(req.query.page) || 1;
+    const limit = 20; // প্রতি পেজে ২০টি ডাটা
+    const skip = (page - 1) * limit;
+    const search = req.query.search || "";
+
+    // সার্চ কুয়েরি তৈরি (নাম অথবা ফোন নম্বর দিয়ে খোঁজা যাবে)
+    const searchQuery = search
+      ? {
+          $or: [
+            { phone: { $regex: search, $options: "i" } },
+            { name: { $regex: search, $options: "i" } },
+          ],
+        }
+      : {};
+
+    // ১. সার্চ অনুযায়ী মোট ডোনেশন সংখ্যা (পেজিনেশনের জন্য)
+    const totalFilteredDonations =
+      await donationModel.countDocuments(searchQuery);
+
+    // ২. শুধু বর্তমান পেজের ডাটা ফেচ করা
+    const allDonations = await donationModel
+      .find(searchQuery)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    // ৩. স্ট্যাটাস কার্ডের জন্য এগ্রিগেশন (এটি সবসময় মোট ডাটার ওপর হবে)
+    const fundWise = await donationModel.aggregate([
+      { $group: { _id: "$fund", total: { $sum: "$amount" } } },
+    ]);
+
+    const totalAmountResult = await donationModel.aggregate([
+      { $group: { _id: null, total: { $sum: "$amount" } } },
+    ]);
+
+    const totalUsers = await userModel.countDocuments();
+    const totalDonations = await donationModel.countDocuments();
+
+    res.status(200).send({
+      success: true,
+      stats: {
+        totalDonations, // মোট ডোনেশন (সব সময়ের)
+        totalAmount: totalAmountResult[0]?.total || 0,
+        totalUsers,
+        fundWise,
+      },
+      allDonations, // বর্তমান পেজের ২০টি ডাটা
+      totalPages: Math.ceil(totalFilteredDonations / limit),
+      currentPage: page,
+    });
+  } catch (error) {
+    console.log(error);
+    res
+      .status(500)
+      .send({ success: false, message: "সার্ভারে সমস্যা হয়েছে", error });
+  }
+};
+
+// কন্ট্রোলার
+export const updateDonationStatusController = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    const donation = await Donation.findByIdAndUpdate(
+      id,
+      { status },
+      { new: true },
+    );
+    res
+      .status(200)
+      .send({ success: true, message: "Status Updated", donation });
+  } catch (error) {
+    res.status(500).send({ success: false, error });
+  }
+};
+
 // --- Routes ---
 router.post("/create-donation", createDonationController);
 router.get("/get-history/:phone", getDonationByPhoneController);
+
+// Admin route to get stats
+router.get("/admin/stats", requireSignIn, isAdmin, getAdminStatsController);
+// রাউট
+router.put(
+  "/update-status/:id",
+  requireSignIn,
+  isAdmin,
+  updateDonationStatusController,
+);
 
 export default router;
