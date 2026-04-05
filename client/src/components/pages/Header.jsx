@@ -1,3 +1,5 @@
+// Header.jsx
+
 import React, { useState, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/auth";
@@ -38,8 +40,7 @@ const Header = () => {
           <li>
             <NavLink to="/">হোম</NavLink>
           </li>
-
-            <li>
+          <li>
             <NavLink to="/contact">যোগাযোগ</NavLink>
           </li>
           <li>
@@ -48,18 +49,33 @@ const Header = () => {
           <li>
             <NavLink to="/activities">কার্যক্রম</NavLink>
           </li>
+
+          {/* প্রোফাইল এবং লগইন/লগআউট লজিক */}
           {auth?.user ? (
-            <li className="logout-btn-link" onClick={handleLogout}>
-              {" "}<i className="fa-solid fa-right-from-bracket"></i>লগআউট
-            </li>
+            <>
+              {/* বড় স্ক্রিনে ড্যাশবোর্ড লিঙ্ক */}
+              <li>
+                <NavLink
+                  to={
+                    auth?.user?.role === 1
+                      ? "/dashboard/admin"
+                      : "/dashboard/user"
+                  }
+                >
+                  <i className="fa-solid fa-gauge-high"></i> ড্যাশবোর্ড
+                </NavLink>
+              </li>
+              <li className="logout-btn-link" onClick={handleLogout}>
+                <i className="fa-solid fa-right-from-bracket"></i> লগআউট
+              </li>
+            </>
           ) : (
             <li>
               <NavLink to="/login">
-                <i className="fa-solid fa-user"></i>লগইন
+                <i className="fa-solid fa-user"></i> লগইন
               </NavLink>
             </li>
           )}
-
         </ul>
 
         <div className="nav-right">

@@ -1,0 +1,78 @@
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  align-items: flex-end;
+}
+
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-box label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.filter-input,
+.filter-select {
+  padding: 10px 15px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  border-color: #004d40;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.1);
+}
+
+.reset-btn {
+  padding: 10px 20px;
+  background-color: #ff5252;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  height: 42px; /* ইনপুটগুলোর সাথে হাইট সমান রাখতে */
+}
+
+.reset-btn:hover {
+  background-color: #e53935;
+}
+
+/* মোবাইল ভিউর জন্য মিডিয়া কুয়েরি */
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .filter-box {
+    min-width: 100%;
+  }
+
+  .reset-btn {
+    width: 100%;
+    margin-top: 5px;
+  }
+}

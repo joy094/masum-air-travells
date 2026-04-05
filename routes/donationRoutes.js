@@ -143,34 +143,48 @@ const getDonationByPhoneController = async (req, res) => {
 
 export const getAdminStatsController = async (req, res) => {
   try {
-    // ফ্রন্টএন্ড থেকে page এবং search প্যারামিটার নেওয়া
     const page = parseInt(req.query.page) || 1;
-    const limit = 20; // প্রতি পেজে ২০টি ডাটা
+    const limit = 20;
     const skip = (page - 1) * limit;
-    const search = req.query.search || "";
+    
+    // ফ্রন্টএন্ড থেকে আসা নতুন প্যারামিটারগুলো ধরুন
+    const { search = "", date = "", fund = "All" } = req.query;
 
-    // সার্চ কুয়েরি তৈরি (নাম অথবা ফোন নম্বর দিয়ে খোঁজা যাবে)
-    const searchQuery = search
-      ? {
-          $or: [
-            { phone: { $regex: search, $options: "i" } },
-            { name: { $regex: search, $options: "i" } },
-          ],
-        }
-      : {};
+    // মূল কুয়েরি অবজেক্ট
+    let searchQuery = {};
 
-    // ১. সার্চ অনুযায়ী মোট ডোনেশন সংখ্যা (পেজিনেশনের জন্য)
-    const totalFilteredDonations =
-      await donationModel.countDocuments(searchQuery);
+    // ১. নাম বা ফোন নম্বর সার্চ লজিক
+    if (search) {
+      searchQuery.$or = [
+        { phone: { $regex: search, $options: "i" } },
+        { name: { $regex: search, $options: "i" } },
+      ];
+    }
 
-    // ২. শুধু বর্তমান পেজের ডাটা ফেচ করা
-    const allDonations = await donationModel
-      .find(searchQuery)
+    // ২. খাতের (Fund) ফিল্টার লজিক
+    if (fund && fund !== "All") {
+      // এনকোড করা বাংলা টেক্সট থাকলে তা ডিকোড করে নেওয়া ভালো
+      searchQuery.fund = decodeURIComponent(fund);
+    }
+
+    // ৩. তারিখের ফিল্টার লজিক (Date Range Fix)
+    if (date) {
+      const start = new Date(date);
+      start.setHours(0, 0, 0, 0); // ওই দিনের শুরু
+      const end = new Date(date);
+      end.setHours(23, 59, 59, 999); // ওই দিনের শেষ
+      
+      searchQuery.createdAt = { $gte: start, $lte: end };
+    }
+
+    // সার্চ অনুযায়ী ফিল্টার করা ডাটা গণনা ও ফেচ করা
+    const totalFilteredDonations = await donationModel.countDocuments(searchQuery);
+    const allDonations = await donationModel.find(searchQuery)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
 
-    // ৩. স্ট্যাটাস কার্ডের জন্য এগ্রিগেশন (এটি সবসময় মোট ডাটার ওপর হবে)
+    // স্ট্যাটাস কার্ডের এগ্রিগেশন (এটি সবসময় মোট ডাটার ওপর হবে)
     const fundWise = await donationModel.aggregate([
       { $group: { _id: "$fund", total: { $sum: "$amount" } } },
     ]);
@@ -185,20 +199,18 @@ export const getAdminStatsController = async (req, res) => {
     res.status(200).send({
       success: true,
       stats: {
-        totalDonations, // মোট ডোনেশন (সব সময়ের)
+        totalDonations,
         totalAmount: totalAmountResult[0]?.total || 0,
         totalUsers,
         fundWise,
       },
-      allDonations, // বর্তমান পেজের ২০টি ডাটা
+      allDonations,
       totalPages: Math.ceil(totalFilteredDonations / limit),
       currentPage: page,
     });
   } catch (error) {
     console.log(error);
-    res
-      .status(500)
-      .send({ success: false, message: "সার্ভারে সমস্যা হয়েছে", error });
+    res.status(500).send({ success: false, message: "সার্ভারে সমস্যা হয়েছে", error });
   }
 };
 
