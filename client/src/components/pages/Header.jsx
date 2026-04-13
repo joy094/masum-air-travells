@@ -32,7 +32,9 @@ const Header = () => {
         </div>
 
         <Link to="/" className="logo">
-          <i className="fa-solid fa-hands-praying" /> SABEEL
+          {/* <i className="fa-solid fa-hands-praying" /> */}
+          <img src="/Sabeel_logo_green.png" alt="logo" />
+          {/* SABEEL FOUNDATION */}
         </Link>
 
         {/* ডেস্কটপ মেনু */}
@@ -48,6 +50,9 @@ const Header = () => {
           </li>
           <li>
             <NavLink to="/activities">কার্যক্রম</NavLink>
+          </li>
+          <li>
+            <NavLink to="/blog">ব্লগ</NavLink>
           </li>
 
           {/* প্রোফাইল এবং লগইন/লগআউট লজিক */}

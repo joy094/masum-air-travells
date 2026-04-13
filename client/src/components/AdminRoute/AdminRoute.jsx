@@ -1,3 +1,5 @@
+//src/components/AdminRoute/AdminRoute.jsx
+
 import { useState, useEffect } from "react";
 import { useAuth } from "../../context/auth";
 import { Outlet } from "react-router-dom";

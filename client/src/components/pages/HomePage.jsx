@@ -1,7 +1,7 @@
 import React from "react";
 import Hero from "./Hero";
 import Activities from "./Activities";
-// import "./Home.css"; // আপনার জয়েন বা অন্যান্য স্টাইলের জন্য
+ import "./HomePage.css"; // আপনার জয়েন বা অন্যান্য স্টাইলের জন্য
 
 const Home = () => {
   return (

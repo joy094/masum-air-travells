@@ -13,13 +13,15 @@
 }
 
 .logo {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--primary);
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
+}
+
+.logo img {
+  width: auto;
+  height: 80px;
 }
 
 .nav-links {
@@ -33,7 +35,7 @@
   color: var(--text-dark);
   font-weight: 500;
   transition: 0.3s;
-  font-size: 1.05 rem;
+  font-size: 1.05rem;
 }
 
 .nav-links a.active,
@@ -56,47 +58,16 @@
   font-weight: 700;
   box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
   transition: 0.3s;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+  border: none;
+  cursor: pointer;
 }
 
 /* --- Menu Toggle (Mobile) --- */
 .menu-toggle {
-  display: none; /* ডেস্কটপে লুকানো থাকবে */
+  display: none;
   font-size: 1.5rem;
   color: var(--primary);
   cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .menu-toggle {
-    display: block; /* মোবাইলে দেখা যাবে */
-  }
-}
-
-.icon-btn {
-  background: none;
-  border: none;
-  color: var(--primary);
-  font-size: 1.2rem;
-  cursor: pointer;
-  position: relative;
-  text-decoration: none;
-}
-
-.badge-dot {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 8px;
-  height: 8px;
-  background: #e74c3c;
-  border-radius: 50%;
-  border: 2px solid white;
 }
 
 /* --- Bottom Navigation (Mobile) --- */
@@ -122,6 +93,7 @@
   text-decoration: none;
   color: var(--text-muted);
   font-size: 0.75rem;
+  transition: 0.3s;
 }
 
 .bottom-nav-item i {
@@ -129,10 +101,17 @@
   margin-bottom: 4px;
 }
 
+/* --- Active State Fix for Mobile --- */
+.bottom-nav-item.active {
+  color: var(--accent) !important;
+  /* font-weight: bold; */
+}
 
+.bottom-nav-item.active i {
+  color: var(--accent) !important;
+}
 
-
-/* --- User Avatar Circle --- */
+/* --- User Avatar --- */
 .user-initial-avatar {
   width: 28px;
   height: 28px;
@@ -146,52 +125,35 @@
   font-weight: 800;
   border: 2px solid var(--accent);
   margin-bottom: 4px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-/* দ্রুত দান এর টেক্সট ফিক্স */
-.bottom-nav-item.donate-center span {
-  font-size: 0.65rem;
-  margin-top: 2px;
-  
-}
-
-.bottom-nav-item.active {
-  color: var(--primary);
-}
-
+/* দ্রুত দান (Center Button) */
 .bottom-nav-item.donate-center {
   background: var(--primary);
   color: white;
-  width: 70px; /* গোল বৃত্তটি একটু বড় করলাম যাতে টেক্সট ধরে */
+  width: 70px;
   height: 70px;
   border-radius: 50%;
-  display: flex;
-  flex-direction: column; /* আইকন উপরে, লেখা নিচে পাঠানোর জন্য */
-  justify-content: center;
-  align-items: center;
-  margin-top: -35px; /* গোল বৃত্তটি অর্ধেক উপরে তুলে দেওয়ার জন্য */
+  margin-top: -35px;
   box-shadow: 0 5px 15px rgba(0, 77, 64, 0.3);
   border: 4px solid var(--bg-light);
-  text-decoration: none;
 }
 
-/* --- Responsive --- */
-@media (max-width: 900px) {
-  .nav-links,
-  .btn-donate-main {
-    display: none;
-  }
-  .bottom-nav {
-    display: flex;
-  }
+.donate-circle {
+  margin-top: 10px;
+}
+
+.bottom-nav-item.donate-center span {
+  font-size: 0.65rem;
+  margin-top: 3px;
+  color: white;
 }
 
 /* --- Side Drawer Menu --- */
 .side-drawer {
   position: fixed;
   top: 0;
-  left: -100%; /* শুরুতে স্ক্রিনের বাইরে থাকবে */
+  left: -100%;
   width: 100%;
   height: 100%;
   z-index: 2000;
@@ -216,7 +178,6 @@
   height: 100%;
   background: var(--white);
   padding: 30px 20px;
-  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
 }
@@ -230,24 +191,9 @@
   border-bottom: 1px solid #eee;
 }
 
-.drawer-header h3 {
-  color: var(--primary);
-  font-size: 1.4rem;
-}
-
-.drawer-header i {
-  font-size: 1.5rem;
-  color: #888;
-  cursor: pointer;
-}
-
-.drawer-links {
-  list-style: none;
-  padding: 0;
-}
-
 .drawer-links li {
-  margin-bottom: 15px;
+  list-style: none;
+  margin-bottom: 10px;
 }
 
 .drawer-links li a,
@@ -260,7 +206,6 @@
   font-weight: 600;
   border-radius: 10px;
   transition: 0.3s;
-  cursor: pointer;
 }
 
 .drawer-links li a:hover {
@@ -270,25 +215,36 @@
 
 .logout-btn-link {
   color: #e74c3c !important;
-  margin-top: auto; /* মেনুর একদম নিচে নিয়ে যাবে */
+  margin-top: 20px;
   border: 1px solid #fee;
+  cursor: pointer;
 }
 
-.fa-sign-out-alt {
-  margin-right: 10px;
-}
-.fa-home,
-.fa-circle-info,
-.fa-layer-group,
-.fa-images,
-.fa-user,
-.fa-envelope,
-.fa-right-from-bracket {
+.drawer-links i {
   margin-right: 12px;
   color: var(--accent);
+  width: 20px;
 }
 
-
 .fa-right-from-bracket {
-  color: red;
+  color: #e74c3c !important;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links,
+  .btn-donate-main,
+  .nav-right {
+    display: none;
+  }
+  .bottom-nav {
+    display: flex;
+  }
+  .logo {
+    flex: 2;
+    justify-content: center;
+  }
 }

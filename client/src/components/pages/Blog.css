@@ -1,0 +1,127 @@
+.blog-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.blog-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.blog-header h1 {
+  color: #004731;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.blog-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* ব্লগের গ্রিড লেআউট */
+.blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+  border: 1px solid #eee;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px);
+}
+
+/* ইমেজ সেকশন */
+.blog-image {
+  position: relative;
+  height: 220px;
+}
+
+.blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-category {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #d4af37; /* গোল্ডেন */
+  color: #004731;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* টেক্সট সেকশন */
+.blog-info {
+  padding: 25px;
+}
+
+.blog-date {
+  font-size: 0.9rem;
+  color: #888;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.blog-info h2 {
+  font-size: 1.4rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.4;
+  height: 60px; /* টাইটেল যেন এক লাইনে থাকে */
+  overflow: hidden;
+}
+
+.blog-info p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* রিড মোর বাটন */
+.read-more-btn {
+  background: none;
+  border: none;
+  color: #004731;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.3s ease;
+}
+
+.read-more-btn:hover {
+  gap: 15px;
+  color: #d4af37;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .blog-list {
+    grid-template-columns: 1fr;
+  }
+  .blog-header h1 {
+    font-size: 2rem;
+  }
+}

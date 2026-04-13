@@ -50,7 +50,10 @@ import CategoryProduct from "./components/pages/CategoryProduct"; // Category Pr
 import UpdateProduct from "./components/AdminRoute/UpdateProduct";
 import Products from "./components/AdminRoute/Products";
 import Activities from "./components/pages/Activities";
-
+import Blog from "./components/pages/Blog";
+import About from "./components/pages/About";
+import Contact from "./components/pages/Contact";
+import Gallery from "./components/pages/Gallery";
 // ================= MAIN APP COMPONENT =================
 
 const App = () => (
@@ -60,6 +63,10 @@ const App = () => (
       {/* পাবলিক রাউটসমূহ */}
       <Route index element={<Home />} />
       <Route path="activities" element={<Activities />} />
+      <Route path="blog" element={<Blog />} />
+      <Route path="about" element={<About />} />
+      <Route path="contact" element={<Contact />} />
+      <Route path="gallery" element={<Gallery />} />
 
       <Route path="register" element={<Register />} />
       <Route path="login" element={<Login />} />

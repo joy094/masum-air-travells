@@ -8,6 +8,7 @@ import { requireSignIn } from "../middleware/authMiddleware.js"; // আপনা
 import { isAdmin } from "../middleware/authMiddleware.js";
 import donationModel from "../models/donationModel.js";
 import userModel from "../models/userModel.js";
+import { sendEmail } from "../helpers/emailHelper.js";
 
 const router = express.Router();
 
@@ -15,8 +16,7 @@ const router = express.Router();
 
 const createDonationController = async (req, res) => {
   try {
-    const { name, identifier, amount, fund, paymentMethod, transactionId } =
-      req.body;
+    const { name, identifier, amount, fund, paymentMethod, transactionId } = req.body;
 
     // ১. ভ্যালিডেশন
     if (!name || !identifier || !amount || !fund) {
@@ -26,33 +26,29 @@ const createDonationController = async (req, res) => {
       });
     }
 
-    // ২. চেক করা ইউজার কি ইমেইল দিয়েছে নাকি ফোন নম্বর
+    // ২. চেক করা: ইমেইল না কি ফোন
     const isEmail = identifier.includes("@");
     const query = isEmail ? { email: identifier } : { phone: identifier };
 
-    // ৩. ডাটাবেজে ইউজার খোঁজা
-    let user = await User.findOne(query);
+    // ৩. ইউজার খোঁজা
+    let user = await userModel.findOne(query);
 
-    // ৪. যদি ইউজার না থাকে, তবে নতুন ইউজার তৈরি করা (Auto-Signup)
+    // ৪. ইউজার না থাকলে অটো-সাইনআপ
     if (!user) {
-      user = await new User({
+      user = await new userModel({
         name,
         [isEmail ? "email" : "phone"]: identifier,
-        // ফোন নম্বর না থাকলে একটি ডিফল্ট ভ্যালু বা ইমেইল থেকে কিছু রাখা যেতে পারে
-        // তবে আপনার মডেলে ফোন required থাকলে, ইমেইল ইউজারদের জন্য একটি ইউনিক স্ট্রিং জেনারেট করা ভালো
-        //  phone: isEmail ? `EM-${Date.now()}` : identifier,
         password: Math.random().toString(36).slice(-8),
         address: "Not provided",
       }).save();
     }
 
-    // ৫. ডোনেশন ডাটা তৈরি
-    const newDonation = await new Donation({
+    // ৫. ডোনেশন ডাটা তৈরি ও সেভ করা (এটি ইমেইল পাঠানোর আগেই করতে হবে)
+    const newDonation = await new donationModel({
       user: user._id,
       name,
-      // আপনার ডোনেশন মডেলে যদি ফোন এবং ইমেইল আলাদা ফিল্ড থাকে
-      phone: user.phone,
-      email: user.email || "",
+      phone: user.phone || "", // ইমেইল ইউজার হলে ফোন খালি থাকবে
+      email: user.email || "", // ফোন ইউজার হলে ইমেইল খালি থাকবে
       amount,
       fund,
       paymentMethod: paymentMethod || "Manual",
@@ -60,14 +56,31 @@ const createDonationController = async (req, res) => {
       status: "Pending",
     }).save();
 
-    // ৬. অটো-লগইন এর জন্য JWT টোকেন তৈরি
+    // ৬. ইমেইল পাঠানোর লজিক (শুধুমাত্র যদি ইউজারের ইমেইল থাকে)
+    if (newDonation && user.email) {
+      const emailBody = `
+        <div style="font-family: sans-serif; border: 1px solid #ddd; padding: 20px; border-radius: 10px;">
+          <h2 style="color: #2e7d32;">আস-সালামু আলাইকুম, ${name}</h2>
+          <p>সাবিল ফাউন্ডেশনে আপনার ৳<b>${amount}</b> দানটি সফলভাবে পেন্ডিং অবস্থায় জমা হয়েছে।</p>
+          <p><b>তহবিল/খাত:</b> ${fund}</p>
+          <p>অ্যাডমিন ভেরিফাই করার পর আপনি চূড়ান্ত কনফার্মেশন পাবেন। ইনশাআল্লাহ।</p>
+          <hr style="border: none; border-top: 1px solid #eee;"/>
+          <p>ধন্যবাদান্তে,<br/><b>সাবিল ফাউন্ডেশন টিম</b></p>
+        </div>
+      `;
+
+      // এখানে await না দিলেও চলে যদি আপনি রেসপন্স দ্রুত পাঠাতে চান
+      sendEmail(user.email, "ডোনেশন কনফার্মেশন - সাবিল ফাউন্ডেশন", emailBody);
+    }
+
+    // ৭. অটো-লগইন এর জন্য টোকেন তৈরি
     const token = await JWT.sign({ _id: user._id }, process.env.JWT_SECRET, {
       expiresIn: "7d",
     });
 
     res.status(201).send({
       success: true,
-      message: "ডোনেশন সফল হয়েছে এবং প্রোফাইল আপডেট হয়েছে।",
+      message: "ডোনেশন সফল হয়েছে এবং ইমেইল পাঠানো হয়েছে ।",
       user: {
         _id: user._id,
         name: user.name,
@@ -78,11 +91,12 @@ const createDonationController = async (req, res) => {
       token,
       donation: newDonation,
     });
+
   } catch (error) {
     console.log(error);
     res.status(500).send({
       success: false,
-      message: "ডোনেশন সেভ করতে সমস্যা হয়েছে",
+      message: "ডোনেশন সেভ করতে সমস্যা হয়েছে",
       error: error.message,
     });
   }
@@ -115,39 +129,7 @@ export const getDonationHistoryController = async (req, res) => {
     res.status(500).send({ success: false, message: "তথ্য আনতে সমস্যা হয়েছে" });
   }
 };
-// --- Admin Stats Controller ---
-
-// export const getAdminStatsController = async (req, res) => {
-//   try {
-//     const totalDonations = await donationModel.countDocuments();
-//     const allDonations = await donationModel.find().sort({ createdAt: -1 });
-
-//     // এগ্রিগেশন ব্যবহার করে তহবিল ভিত্তিক মোট টাকার হিসাব
-//     const fundWise = await donationModel.aggregate([
-//       { $group: { _id: "$fund", total: { $sum: "$amount" } } },
-//     ]);
-
-//     const totalAmountResult = await donationModel.aggregate([
-//       { $group: { _id: null, total: { $sum: "$amount" } } },
-//     ]);
-
-//     const totalUsers = await userModel.countDocuments();
-
-//     res.status(200).send({
-//       success: true,
-//       stats: {
-//         totalDonations,
-//         totalAmount: totalAmountResult[0]?.total || 0,
-//         totalUsers,
-//         fundWise,
-//       },
-//       allDonations, // এটি এক্সেল এক্সপোর্টের জন্য কাজে লাগবে
-//     });
-//   } catch (error) {
-//     res.status(500).send({ success: false, error });
-//   }
-// };
-
+// Admin এর জন্য স্ট্যাটস ও ডোনেশন লিস্ট দেখার কন্ট্রোলার
 export const getAdminStatsController = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;

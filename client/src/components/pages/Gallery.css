@@ -1,0 +1,116 @@
+.gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.gallery-header h1 {
+  color: #004731; /* ইসলামিক ডিপ গ্রিন */
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.gallery-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* CSS Grid কনফিগারেশন */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+/* গ্যালারি আইটেম স্টাইল */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px); /* হোভার করলে ছবি একটু ওপরে উঠবে */
+}
+
+/* ছবির মূল স্টাইল */
+.gallery-img {
+  width: 100%;
+  height: 250px; /* ফিক্সড হাইট যাতে সব ছবি এক সমান দেখায় */
+  object-fit: cover; /* ছবি যেন চেপ্টা না হয়ে সুন্দরভাবে কভার করে */
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.1); /* হোভার করলে ছবি জুম হবে */
+}
+
+/* ছবির ওপর ওভারলে (Overlay) */
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 71, 49, 0.8) 100% /* ইসলামিক গ্রিন ওভারলে */
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0; /* ডিফল্টভাবে দেখা যাবে না */
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1; /* হোভার করলে দেখা যাবে */
+}
+
+/* ওভারলেতে থাকা ছবির টাইটেল */
+.image-title {
+  color: #d4af37; /* গোল্ডেন কালার */
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .image-title {
+  transform: translateY(0);
+}
+
+/* Responsive (Tablet) */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+/* Responsive (Mobile) */
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr; /* মোবাইলে একের নিচে এক ছবি দেখাবে */
+    gap: 15px;
+  }
+  .gallery-header h1 {
+    font-size: 2rem;
+  }
+  .gallery-img {
+    height: 200px;
+  }
+}

@@ -1,0 +1,163 @@
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contact-header h1 {
+  color: #004731;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+.contact-header h1::after {
+  content: "";
+  width: 60%;
+  height: 4px;
+  background: #d4af37;
+  position: absolute;
+  bottom: -10px;
+  left: 20%;
+  border-radius: 10px;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* কন্টাক্ট ইনফো স্টাইল */
+.contact-info {
+  background: #004731;
+  padding: 40px;
+  border-radius: 15px;
+  color: #fff;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.info-card i {
+  font-size: 24px;
+  color: #d4af37;
+  background: rgba(255, 255, 255, 0.1);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.info-card h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #d4af37;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  background: #d4af37;
+  color: #004731;
+}
+
+/* কন্টাক্ট ফর্ম স্টাইল */
+.contact-form {
+  background: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.input-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 20px;
+  transition: 0.3s;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #004731;
+  box-shadow: 0 0 5px rgba(0, 71, 49, 0.2);
+}
+
+.contact-submit-btn {
+  background: #004731;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.contact-submit-btn:hover {
+  background: #003323;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .input-group {
+    grid-template-columns: 1fr;
+  }
+  .contact-header h1 {
+    font-size: 2rem;
+  }
+}

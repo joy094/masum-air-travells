@@ -4,6 +4,7 @@ import express from "express";
 import userModel from "../models/userModel.js";
 import JWT from "jsonwebtoken";
 import { requireSignIn } from "../middleware/authMiddleware.js"; // আপনার মিডলওয়্যার পাথ অনুযায়ী
+import { sendEmail } from "../helpers/emailHelper.js";
 
 const router = express.Router();
 
@@ -32,32 +33,79 @@ export const sendOTPController = async (req, res) => {
     }
 
     // ২. ৪ ডিজিটের ওটিপি জেনারেট করা
+    // const otp = Math.floor(1000 + Math.random() * 9000).toString();
+    // const otpExpires = new Date(Date.now() + 10 * 60 * 1000); // ১০ মিনিট মেয়াদ
+
+    // user.otp = otp;
+    // user.otpExpires = otpExpires;
+    // await user.save();
+
+    // // ৩. ওটিপি পাঠানো (লজিক)
+    // console.log(`---------------------------`);
+    // console.log(`SABEEL LOGIN OTP FOR ${identifier}: ${otp}`);
+    // console.log(`---------------------------`);
+
+    // এখানে আপনি Nodemailer ব্যবহার করে ইমেইলে ওটিপি পাঠাতে পারেন (যদি ইউজার ইমেইল দিয়ে লগইন করে)
+    // if(identifier.includes('@')) { await sendEmailOTP(identifier, otp); }
+
+    //     res.status(200).send({
+    //       success: true,
+    //       message: identifier.includes("@")
+    //         ? "আপনার ইমেইলে ওটিপি পাঠানো হয়েছে"
+    //         : "আপনার ফোনে ওটিপি পাঠানো হয়েছে",
+    //     });
+    //   } catch (error) {
+    //     console.log(error);
+    //     res
+    //       .status(500)
+    //       .send({ success: false, message: "ওটিপি পাঠাতে সমস্যা হয়েছে" });
+    //   }
+    // };
+    // ২. ওটিপি জেনারেট করা
     const otp = Math.floor(1000 + Math.random() * 9000).toString();
-    const otpExpires = new Date(Date.now() + 10 * 60 * 1000); // ১০ মিনিট মেয়াদ
+    const otpExpires = new Date(Date.now() + 10 * 60 * 1000); // ১০ মিনিট মেয়াদ
 
     user.otp = otp;
     user.otpExpires = otpExpires;
     await user.save();
 
-    // ৩. ওটিপি পাঠানো (লজিক)
-    console.log(`---------------------------`);
-    console.log(`SABEEL LOGIN OTP FOR ${identifier}: ${otp}`);
-    console.log(`---------------------------`);
+    // ৩. ওটিপি পাঠানোর লজিক (ইমেইল অথবা কনসোল)
+    if (identifier.includes("@")) {
+      // যদি ইউজার ইমেইল দিয়ে লগইন করতে চায়
+      const emailBody = `
+        <div style="font-family: sans-serif; border: 1px solid #eee; padding: 20px; border-radius: 10px; max-width: 500px;">
+          <h2 style="color: #333; text-align: center;">লগইন ওটিপি কোড</h2>
+          <p>আস-সালামু আলাইকুম,</p>
+          <p><b>সাবিল ফাউন্ডেশন</b> অ্যাকাউন্টে লগইন করার জন্য আপনার ৪ ডিজিটের ওটিপি কোডটি নিচে দেওয়া হলো:</p>
+          <div style="background: #f4f4f4; padding: 15px; text-align: center; font-size: 24px; font-weight: bold; letter-spacing: 5px; color: #2e7d32; border-radius: 5px; margin: 20px 0;">
+            ${otp}
+          </div>
+          <p style="color: #666; font-size: 13px;">এই কোডটি আগামী ১০ মিনিটের জন্য কার্যকর থাকবে। দয়া করে এটি কারো সাথে শেয়ার করবেন না।</p>
+          <hr style="border: none; border-top: 1px solid #eee;"/>
+          <p style="font-size: 12px; color: #999;">এটি একটি অটো-জেনারেটেড ইমেইল। এখানে রিপ্লাই করার প্রয়োজন নেই।</p>
+        </div>
+      `;
 
-    // এখানে আপনি Nodemailer ব্যবহার করে ইমেইলে ওটিপি পাঠাতে পারেন (যদি ইউজার ইমেইল দিয়ে লগইন করে)
-    // if(identifier.includes('@')) { await sendEmailOTP(identifier, otp); }
+       sendEmail(identifier, "লগইন ওটিপি - সাবিল ফাউন্ডেশন", emailBody);
+    } else {
+      // যদি ফোন নম্বর হয় (এখানে আপনি আপনার SMS API ব্যবহার করতে পারেন)
+      console.log(`---------------------------`);
+      console.log(`SABEEL LOGIN OTP FOR ${identifier}: ${otp}`);
+      console.log(`---------------------------`);
+    }
 
     res.status(200).send({
       success: true,
       message: identifier.includes("@")
-        ? "আপনার ইমেইলে ওটিপি পাঠানো হয়েছে"
-        : "আপনার ফোনে ওটিপি পাঠানো হয়েছে",
+        ? "আপনার ইমেইলে ৪ ডিজিটের ওটিপি পাঠানো হয়েছে"
+        : "আপনার ফোনে ৪ ডিজিটের ওটিপি পাঠানো হয়েছে",
     });
   } catch (error) {
     console.log(error);
-    res
-      .status(500)
-      .send({ success: false, message: "ওটিপি পাঠাতে সমস্যা হয়েছে" });
+    res.status(500).send({
+      success: false,
+      message: "ওটিপি পাঠাতে সমস্যা হয়েছে",
+    });
   }
 };
 

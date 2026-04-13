@@ -45,3 +45,14 @@ body {
   margin: 0 auto 40px;
   border-radius: 10px;
 }
+
+/* টোস্ট নোটিফিকেশনের ফন্ট পরিবর্তন */
+.Toastify__toast {
+  font-family: "Hind Siliguri", sans-serif !important;
+}
+
+/* যদি শুধু ভেতরের টেক্সট কন্ট্রোল করতে চাও */
+.Toastify__toast-body {
+  font-family: "Hind Siliguri", sans-serif !important;
+  font-size: 16px; /* তোমার পছন্দমতো সাইজ দাও */
+}
