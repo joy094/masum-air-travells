@@ -93,7 +93,7 @@ const Login = () => {
               <div className="input-wrapper">
                 <i className="fa-solid fa-id-card"></i>
                 <input
-                  type="text"
+                  type="text" style={{ fontSize: "13px" , fontFamily: "Hind Siliguri, sans-serif" }}
                   placeholder="017XXXXXXXX / example@mail.com"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}

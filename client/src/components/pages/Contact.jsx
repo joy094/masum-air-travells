@@ -21,7 +21,10 @@ const Contact = () => {
     <div className="contact-container">
       <div className="contact-header">
         <h1>যোগাযোগ করুন</h1>
-        <p>সাবেল ফাউন্ডেশন সম্পর্কে যেকোনো জিজ্ঞাসা বা পরামর্শের জন্য আমাদের লিখুন</p>
+        <p>
+          সাবেল ফাউন্ডেশন সম্পর্কে যেকোনো জিজ্ঞাসা বা পরামর্শের জন্য আমাদের
+          লিখুন
+        </p>
       </div>
 
       <div className="contact-wrapper">
@@ -31,7 +34,10 @@ const Contact = () => {
             <i className="fa-solid fa-location-dot"></i>
             <div>
               <h4>ঠিকানা</h4>
-              <p>হোল্ডিং নম্বর- ৮/১৬(৪র্থ তলা), লালমাটিয়া  হাউজিং সোসাইটি, মোহাম্মদপুর, ঢাকা উত্তর সিটি কর্পোরেশন, ঢাকা- ১২০৭, বাংলাদেশ</p>
+              <p>
+                হোল্ডিং নম্বর- ৮/১৬(৪র্থ তলা), লালমাটিয়া হাউজিং সোসাইটি,
+                মোহাম্মদপুর, ঢাকা উত্তর সিটি কর্পোরেশন, ঢাকা- ১২০৭, বাংলাদেশ
+              </p>
             </div>
           </div>
 
@@ -50,11 +56,17 @@ const Contact = () => {
               <p>info@sabeelfoundation.org</p>
             </div>
           </div>
-          
+
           <div className="social-links">
-            <a href="#"><i className="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i className="fa-brands fa-whatsapp"></i></a>
-            <a href="#"><i className="fa-brands fa-youtube"></i></a>
+            <a href="#">
+              <i className="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#">
+              <i className="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="#">
+              <i className="fa-brands fa-youtube"></i>
+            </a>
           </div>
         </div>
 
@@ -62,33 +74,41 @@ const Contact = () => {
         <div className="contact-form-section">
           <form onSubmit={handleSubmit} className="contact-form">
             <div className="input-group">
-              <input 
-                type="text" 
-                placeholder="আপনার নাম" 
+              <input
+                type="text"
+                placeholder="আপনার নাম"
                 value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                required 
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+                required
               />
-              <input 
-                type="email" 
-                placeholder="আপনার ইমেইল" 
+              <input
+                type="email"
+                placeholder="আপনার ইমেইল"
                 value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-                required 
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+                required
               />
             </div>
-            <input 
-              type="text" 
-              placeholder="বিষয়" 
+            <input
+              type="text"
+              placeholder="বিষয়"
               value={formData.subject}
-              onChange={(e) => setFormData({...formData, subject: e.target.value})}
-              required 
+              onChange={(e) =>
+                setFormData({ ...formData, subject: e.target.value })
+              }
+              required
             />
-            <textarea 
-              placeholder="আপনার বার্তা..." 
+            <textarea
+              placeholder="আপনার বার্তা..."
               rows="5"
               value={formData.message}
-              onChange={(e) => setFormData({...formData, message: e.target.value})}
+              onChange={(e) =>
+                setFormData({ ...formData, message: e.target.value })
+              }
               required
             ></textarea>
             <button type="submit" className="contact-submit-btn">
