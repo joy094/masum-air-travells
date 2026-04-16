@@ -42,17 +42,27 @@ const Header = () => {
           <li>
             <NavLink to="/">হোম</NavLink>
           </li>
-          <li>
-            <NavLink to="/contact">যোগাযোগ</NavLink>
-          </li>
+
           <li>
             <NavLink to="/about">আমাদের সম্পর্কে</NavLink>
           </li>
           <li>
             <NavLink to="/activities">কার্যক্রম</NavLink>
           </li>
+
+<li>
+            <NavLink to="/membership">সদস্যপদ</NavLink>
+          </li>
+
+          <li>
+            <NavLink to="/gallery">গ্যালারি</NavLink>
+          </li>
+
           <li>
             <NavLink to="/blog">ব্লগ</NavLink>
+          </li>
+          <li>
+            <NavLink to="/contact">যোগাযোগ</NavLink>
           </li>
 
           {/* প্রোফাইল এবং লগইন/লগআউট লজিক */}
@@ -113,11 +123,7 @@ const Header = () => {
                 <i className="fa-solid fa-home"></i>হোম
               </Link>
             </li>
-            <li>
-              <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
-                <i className="fa-solid fa-envelope"></i> যোগাযোগ
-              </Link>
-            </li>
+            
             <li>
               <Link to="/about" onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-circle-info"></i>আমাদের সম্পর্কে
@@ -126,6 +132,23 @@ const Header = () => {
             <li>
               <Link to="/activities" onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-layer-group"></i>কার্যক্রম
+              </Link>
+            </li>
+            
+
+                <li>
+              <Link to="/membership " onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-user-check"></i> সদস্যপদ
+              </Link>
+            </li>
+<li>
+              <Link to="/blog " onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-blog"></i> ব্লগ
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-envelope"></i> যোগাযোগ
               </Link>
             </li>
             {auth?.user ? (

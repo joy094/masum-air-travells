@@ -1,3 +1,5 @@
+/* Contact.css */
+
 .contact-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -61,12 +63,24 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
+  flex-shrink: 0;
+}
+/* ঠিকানার টেক্সট অনেক বড় হলে যাতে আইকনের সাথে লেগে না যায় এবং সুন্দর দেখায় */
+.info-card div {
+  flex-grow: 1;
+}
+
+.info-card p {
+  margin: 5px 0 0 0;
+  line-height: 1.6;
+  color: #ffffff; /* আপনার প্রয়োজন অনুযায়ী */
 }
 
 .info-card h4 {
   margin: 0;
   font-size: 1.1rem;
   color: #d4af37;
+  
 }
 
 .social-links {

@@ -31,7 +31,7 @@ const Contact = () => {
             <i className="fa-solid fa-location-dot"></i>
             <div>
               <h4>ঠিকানা</h4>
-              <p>১২২/এ, উত্তর বাড্ডা, ঢাকা-১২১২</p>
+              <p>হোল্ডিং নম্বর- ৮/১৬(৪র্থ তলা), লালমাটিয়া  হাউজিং সোসাইটি, মোহাম্মদপুর, ঢাকা উত্তর সিটি কর্পোরেশন, ঢাকা- ১২০৭, বাংলাদেশ</p>
             </div>
           </div>
 
@@ -39,7 +39,7 @@ const Contact = () => {
             <i className="fa-solid fa-phone-volume"></i>
             <div>
               <h4>ফোন</h4>
-              <p>+৮৮০ ১৭XXXXXXXX</p>
+              <p>+৮৮০ ১৭১২৩৪৫৬৭৮</p>
             </div>
           </div>
 

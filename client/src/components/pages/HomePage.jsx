@@ -19,7 +19,7 @@ const Home = () => {
           <div className="divider"></div>
         </div>
         <div className="join-flex">
-          <button className="join-btn">দাতা হিসেবে</button>
+          <button className="join-btn">দাতা </button>
           <button className="join-btn">স্বেচ্ছাসেবক</button>
           <button className="join-btn">ক্যারিয়ার</button>
         </div>
