@@ -25,12 +25,12 @@ const Membership = () => {
     <h1>সদস্যপদ আবেদন</h1>
     <p className="ms-intro-text">
       সাবিল ফাউন্ডেশনের নীতি ও আদর্শের সাথে একমত হয়ে আপনিও হতে পারেন আমাদের গর্বিত অংশীদার। 
-      মানবসেবার এই মহান যাত্রায় আজই দাতা বা আজীবন সদস্য হিসেবে যুক্ত হোন। 🤝
+      মানবসেবার এই মহান যাত্রায় আজই দাতা বা আজীবন সদস্য হিসেবে যুক্ত হোন। 
     </p>
 
     <div className="ms-info-highlights">
       <div className="info-item">
-        <h4> দাতা সদস্য:</h4>
+        <h4> দাতা সদস্য</h4>
         <p>ফাউন্ডেশনের কল্যাণার্থে এককালীন <strong>১ লক্ষ</strong> বা তার বেশি টাকা অনুদান প্রদান করে আপনি 'দাতা সদস্য' পদ লাভ করবেন।</p>
       </div>
       <div className="info-item">
@@ -82,7 +82,7 @@ const Membership = () => {
                   type="radio"
                   name="m-type"
                   value="সাধারণ সদস্য"
-                  checked={formData.membershipType === "সাধারণ সদস্য"}
+                  checked={formData.membershipType === "দাতা সদস্য"}
                   onChange={(e) =>
                     setFormData({ ...formData, membershipType: e.target.value })
                   }
