@@ -21,43 +21,55 @@ const Membership = () => {
 
   return (
     <div className="ms-page">
-  <div className="ms-header">
-    <h1>সদস্যপদ আবেদন</h1>
-    <p className="ms-intro-text">
-      সাবিল ফাউন্ডেশনের নীতি ও আদর্শের সাথে একমত হয়ে আপনিও হতে পারেন আমাদের গর্বিত অংশীদার। 
-      মানবসেবার এই মহান যাত্রায় আজই দাতা বা আজীবন সদস্য হিসেবে যুক্ত হোন। 
-    </p>
+      <div className="ms-header">
+        <h1>সদস্যপদ আবেদন</h1>
+        <p className="ms-intro-text">
+          সাবিল ফাউন্ডেশনের নীতি ও আদর্শের সাথে একমত হয়ে আপনিও হতে পারেন আমাদের
+          গর্বিত অংশীদার। মানবসেবার এই মহান যাত্রায় আজই দাতা বা আজীবন সদস্য
+          হিসেবে যুক্ত হোন।
+        </p>
 
-    <div className="ms-info-highlights">
-      <div className="info-item">
-        <h4> দাতা সদস্য</h4>
-        <p>ফাউন্ডেশনের কল্যাণার্থে এককালীন <strong>১ লক্ষ</strong> বা তার বেশি টাকা অনুদান প্রদান করে আপনি 'দাতা সদস্য' পদ লাভ করবেন।</p>
+        <div className="ms-info-highlights">
+          <div className="info-item">
+            <h4>আজীবন সদস্য</h4>
+            <p>
+              ফাউন্ডেশনের কল্যাণার্থে এককালীন <strong>৩ লক্ষ</strong> বা তার
+              বেশি টাকা অনুদান প্রদান করে আপনি 'আজীবন সদস্য' হিসেবে আজীবন আমাদের
+              সাথে থাকতে পারবেন।
+            </p>
+          </div>
+          <div className="info-item">
+            <h4> দাতা সদস্য</h4>
+            <p>
+              ফাউন্ডেশনের কল্যাণার্থে এককালীন <strong>১ লক্ষ</strong> বা তার
+              বেশি টাকা অনুদান প্রদান করে আপনি 'দাতা সদস্য' পদ লাভ করবেন।
+            </p>
+          </div>
+        </div>
       </div>
-      <div className="info-item">
-        <h4>আজীবন সদস্য:</h4>
-        <p>ফাউন্ডেশনের কল্যাণার্থে এককালীন <strong>৩ লক্ষ</strong> বা তার বেশি টাকা অনুদান প্রদান করে আপনি 'আজীবন সদস্য' হিসেবে আজীবন আমাদের সাথে থাকতে পারবেন।</p>
+
+      {/* ছোট সাইজের ইনফো কার্ডস */}
+      <div className="ms-cards">
+        <div
+          className={`ms-card ${formData.membershipType === "আজীবন সদস্য" ? "active-gold" : ""}`}
+        >
+          <div className="card-badge"></div>
+          <i className="fa-solid fa-infinity"></i>
+          <h3>আজীবন সদস্য</h3>
+          <h2 className="ms-price">৳৩,০০,০০০</h2>
+         
+        </div>
+
+        <div
+          className={`ms-card ${formData.membershipType === "দাতা সদস্য" ? "active-green" : ""}`}
+        >
+          <div className="card-badge green"></div>
+          <i className="fa-solid fa-user-check"></i>
+          <h3>দাতা সদস্য</h3>
+          <h2 className="ms-price">৳১,০০,০০০</h2>
+          
+        </div>
       </div>
-    </div>
-  </div>
-
-  {/* ছোট সাইজের ইনফো কার্ডস */}
-  <div className="ms-cards">
-    <div className={`ms-card ${formData.membershipType === "আজীবন সদস্য" ? "active-gold" : ""}`}>
-      <div className="card-badge"></div>
-      <i className="fa-solid fa-infinity"></i>
-      <h3>আজীবন সদস্য</h3>
-      <h2 className="ms-price">৳৩,০০,০০০</h2>
-      <span className="card-hint">🌟 আজীবনের জন্য সদস্যপদ</span>
-    </div>
-
-    <div className={`ms-card ${formData.membershipType === "সাধারণ সদস্য" ? "active-green" : ""}`}>
-      <div className="card-badge green"></div>
-      <i className="fa-solid fa-user-check"></i>
-      <h3>সাধারণ সদস্য</h3>
-      <h2 className="ms-price">৳১,০০,০০০</h2>
-      <span className="card-hint">✅ এককালীন দাতা সদস্য</span>
-    </div>
-  </div>
 
       {/* মেম্বারশিপ আবেদন ফরম */}
       <div className="ms-form-container">
@@ -75,19 +87,19 @@ const Membership = () => {
                     setFormData({ ...formData, membershipType: e.target.value })
                   }
                 />{" "}
-                আজীবন
+                আজীবন সদস্য
               </label>
               <label>
                 <input
                   type="radio"
                   name="m-type"
-                  value="সাধারণ সদস্য"
+                  value="দাতা সদস্য"
                   checked={formData.membershipType === "দাতা সদস্য"}
                   onChange={(e) =>
                     setFormData({ ...formData, membershipType: e.target.value })
                   }
                 />{" "}
-                সাধারণ
+                দাতা সদস্য
               </label>
             </div>
           </div>
@@ -134,21 +146,14 @@ const Membership = () => {
               setFormData({ ...formData, address: e.target.value })
             }
           />
-
-                    <input
+          <input
             type="text"
             placeholder="মন্তব্য"
             className="ms-full-input"
             onChange={(e) =>
               setFormData({ ...formData, comment: e.target.value })
             }
-          />
-
-          
-
-          
-          
-          {" "}
+          />{" "}
           {/* ঠিকানা ইনপুট ফিল্ড */}
           <div className="ms-check">
             <input
