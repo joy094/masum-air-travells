@@ -70,6 +70,7 @@
   justify-content: center;
   border-radius: 50%;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
 }
 
 .info-card h4 {
@@ -101,6 +102,8 @@
   border-radius: 50%;
   text-decoration: none;
   transition: 0.3s;
+
+    
 }
 
 .social-links a:hover {

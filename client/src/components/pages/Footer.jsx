@@ -1,6 +1,7 @@
 //src/components/pages/Footer.jsx
 
 import "./Footer.css";
+import { Link } from "react-router-dom";
 
 const Footer = () => (
   <footer>
@@ -12,43 +13,75 @@ const Footer = () => (
           অবদান অনেক বড় পরিবর্তন আনতে পারে।
         </p>
       </div>
-      <div className="footer-col">
-        <h4>লিংকসমূহ</h4>
-        <ul>
-          <li>আমাদের লক্ষ্য</li>
-          <li>কার্যক্রম</li>
-          <li>ব্লগ পোস্ট</li>
-          <li>গ্যালারি</li>
-        </ul>
-      </div>
-      {/* <div className="footer-col">
-        <h4>যোগাযোগ</h4>
-        <ul className="contact-list">
-          <li>
-            <i className="fa-solid fa-location-dot" /> ঢাকা, বাংলাদেশ
-          </li>
-          <li>
-            <i className="fa-solid fa-phone" /> +৮৮০ ১২৩৪ ৫৬৭৮৯০
-          </li>
-        </ul>
-      </div> */}
 
       <div class="social-icons">
         <a href="#">
           <i className="fa-brands fa-facebook-f"></i>
         </a>
+
         <a href="#">
-          <i className="fa-brands fa-youtube"></i>
-        </a>
-<a href="#">
           <i className="fa-brands fa-whatsapp"></i>
         </a>
+
         <a href="#">
-          <i className="fa-brands fa-twitter"></i>
+          <i className="fa-brands fa-youtube"></i>
         </a>
         <a href="#">
           <i className="fa-brands fa-linkedin"></i>
         </a>
+      </div>
+      <div className="footer-col">
+        <h4>লিংকসমূহ</h4>
+        <ul>
+          <li>
+            {" "}
+            <Link to="/membership" className="footer-link">
+              সদস্যপদ
+            </Link>
+          </li>
+          <li>
+            {" "}
+            <Link to="/volunteer" className="footer-link">
+              স্বেচ্ছাসেবক
+            </Link>
+          </li>
+          <li>
+            {" "}
+            <Link to="/careers" className="footer-link">
+              ক্যারিয়ার
+            </Link>
+          </li>
+          <li>
+            {" "}
+            <Link to="/gallery" className="footer-link">
+              গ্যালারি
+            </Link>
+          </li>
+
+          <li>
+            {" "}
+            <Link to="/blog" className="footer-link">
+              ব্লগ 
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      <div className="footer-col">
+        <h4>যোগাযোগ</h4>
+        <ul className="contact-list">
+          <li>
+            <i className="fa-solid fa-location-dot" /> হোল্ডিং নম্বর- ৮/১৬(৪র্থ
+            তলা), লালমাটিয়া হাউজিং সোসাইটি, মোহাম্মদপুর, ঢাকা উত্তর সিটি
+            কর্পোরেশন, ঢাকা- ১২০৭, বাংলাদেশ
+          </li>
+          <li>
+            <i className="fa-solid fa-phone" /> +৮৮০ ১২৩৪ ৫৬৭৮৯০
+          </li>
+          <li>
+            <i className="fa-solid fa-envelope" /> info@sabeelfoundationbd.org
+          </li>
+        </ul>
       </div>
     </div>
     <div className="footer-bottom">

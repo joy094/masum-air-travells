@@ -1,71 +1,155 @@
-.ms-page {
-  max-width: 800px; /* পেজ একটু ছোট ও ক্লিন রাখার জন্য */
-  margin: 20px auto;
-  padding: 15px;
-  font-family: "Hind Siliguri", sans-serif;
+/* --- Google Fonts Import --- */
+@import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-green: #10b981;
+  --gold-color: #f59e0b;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --bg-soft: #f8fafc;
+  --white: #ffffff;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
+.ms-page {
+  font-family: "Hind Siliguri", sans-serif;
+  background: var(--bg-soft);
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- Header Section --- */
 .ms-header {
   text-align: center;
-  margin-bottom: 25px;
+  max-width: 800px;
+  margin-bottom: 40px;
 }
 
 .ms-header h1 {
-  color: #004731;
-  font-size: 1.8rem;
+  color: var(--text-dark);
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
 }
 
-/* --- ছোট কার্ড ডিজাইন --- */
-.ms-cards {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 30px;
+.ms-header h1::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--primary-green);
+  border-radius: 10px;
 }
 
-.ms-card {
-  flex: 1;
-  background: #fff;
-  padding: 20px 10px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-  border: 1px solid #eee;
-}
-
-.ms-card i {
-  font-size: 1.8rem;
-  color: #004731;
+.ms-header p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1.05rem;
   margin-bottom: 10px;
 }
 
+.ms-header h4 {
+  display: inline-block;
+  color: var(--primary-green);
+  margin-right: 5px;
+}
+
+/* --- Info Cards Section --- */
+.ms-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 50px;
+}
+
+.ms-card {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-card i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
 .ms-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 5px;
-  color: #333;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
 }
 
 .ms-price {
-  font-size: 1.3rem;
-  color: #004731;
-  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--primary-green);
+  font-weight: 700;
 }
 
-/* এক্টিভ কার্ড হাইলাইট */
+/* Active State Colors */
 .active-gold {
-  border: 2px solid #d4af37;
-  background: #fffdf0;
+  border-color: var(--gold-color);
+  background: #fffcf5;
+  transform: translateY(-5px);
 }
-.active-green {
-  border: 2px solid #004731;
-  background: #f4fdf9;
+.active-gold i {
+  color: var(--gold-color);
 }
 
-/* --- ফরম ডিজাইন --- */
+.active-green {
+  border-color: var(--primary-green);
+  background: #f0fdf4;
+  transform: translateY(-5px);
+}
+.active-green i {
+  color: var(--primary-green);
+}
+
+/* --- Form Section --- */
 .ms-form-container {
-  background: #fff;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+  background: var(--white);
+  padding: 40px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: var(--shadow-lg);
+}
+
+.ms-radio-box {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #f1f5f9;
+  border-radius: 12px;
+}
+
+.ms-radio-group {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.ms-radio-group label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
 }
 
 .ms-input-row {
@@ -75,96 +159,94 @@
   margin-bottom: 15px;
 }
 
-.ms-form-container input {
+.ms-full-input,
+.ms-input-row input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 14px 18px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
   outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
 }
 
 .ms-full-input {
   margin-bottom: 15px;
 }
 
-/* রেডিও বাটন */
-.ms-radio-box {
-  background: #f9f9f9;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-}
-
-.ms-radio-group {
-  display: flex;
-  gap: 20px;
-  margin-top: 5px;
-}
-
-.ms-radio-group label {
-  cursor: pointer;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.ms-radio-group input {
-  width: 18px;
-  height: 18px;
-  accent-color: #004731;
+input:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
 }
 
 .ms-check {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  margin-bottom: 20px;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  cursor: pointer;
 }
 
 .ms-check input {
-  width: auto;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-green);
 }
 
 .ms-submit-btn {
   width: 100%;
-  padding: 14px;
-  background: #004731;
-  color: #fff;
+  background: var(--primary-green);
+  color: white;
   border: none;
-  border-radius: 50px;
+  padding: 16px;
+  border-radius: 12px;
   font-size: 1.1rem;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
 }
 
-/* --- মোবাইল রেসপন্সিভ (Main Fix) --- */
-@media (max-width: 600px) {
-  .ms-cards {
-    flex-direction: row; /* মোবাইলেও কার্ডগুলো পাশাপাশি ছোট ছোট থাকবে */
-    gap: 10px;
-  }
+.ms-submit-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
 
-  .ms-card {
-    padding: 15px 5px;
-  }
+/* --- Responsive Media Queries --- */
 
-  .ms-card i {
+/* ট্যাবলেট এবং ছোট স্ক্রিন */
+@media (max-width: 768px) {
+  .ms-header h1 {
+    font-size: 1.8rem;
+  }
+  .ms-input-row {
+    grid-template-columns: 1fr; /* রো থেকে সিঙ্গেল কলামে চলে আসবে */
+  }
+  .ms-form-container {
+    padding: 25px;
+  }
+}
+
+/* মোবাইল স্ক্রিন */
+@media (max-width: 480px) {
+  .ms-page {
+    padding: 20px 15px;
+  }
+  .ms-header h1 {
     font-size: 1.5rem;
   }
-  .ms-card h3 {
-    font-size: 0.9rem;
+  .ms-card {
+    padding: 20px;
   }
   .ms-price {
-    font-size: 1rem;
+    font-size: 1.5rem;
   }
-
-  .ms-input-row {
-    grid-template-columns: 1fr; /* ফরমের ইনপুট মোবাইলে একটার নিচে একটা আসবে */
-  }
-
   .ms-radio-group {
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 10px;
   }
 }

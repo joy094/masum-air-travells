@@ -22,7 +22,7 @@ const Contact = () => {
       <div className="contact-header">
         <h1>যোগাযোগ করুন</h1>
         <p>
-          সাবেল ফাউন্ডেশন সম্পর্কে যেকোনো জিজ্ঞাসা বা পরামর্শের জন্য আমাদের
+          সাবিল ফাউন্ডেশন সম্পর্কে যেকোনো জিজ্ঞাসা বা পরামর্শের জন্য আমাদের
           লিখুন
         </p>
       </div>
@@ -53,7 +53,7 @@ const Contact = () => {
             <i className="fa-solid fa-envelope-open-text"></i>
             <div>
               <h4>ইমেইল</h4>
-              <p>info@sabeelfoundation.org</p>
+              <a >info@sabeelfoundation.org</a>
             </div>
           </div>
 
@@ -66,6 +66,10 @@ const Contact = () => {
             </a>
             <a href="#">
               <i className="fa-brands fa-youtube"></i>
+            </a>
+
+            <a href="#">
+              <i className="fa-brands fa-linkedin"></i>
             </a>
           </div>
         </div>

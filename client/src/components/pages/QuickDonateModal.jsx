@@ -100,12 +100,20 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
               onChange={(e) => setFund(e.target.value)}
               required
             >
-              <option value="জাকাত">জাকাত</option>
+              <option value=" সাধারন তহবিল"> সাধারন তহবিল</option>
               <option value="সাদাকাহ">সাদাকাহ</option>
-              <option value="এতিমখানা">এতিমখানা</option>
-              <option value="মসজিদ ফান্ড">মসজিদ ফান্ড</option>
+              <option value="জাকাত">জাকাত</option>
+              <option value="লাইব্রেরি ">লাইব্রেরি </option>
+              <option value=" দাওয়া ও রিসার্চ "> দাওয়া ও রিসার্চ </option>
+              <option value="জমি ক্রয়">জমি ক্রয়</option>
+              <option value="শিক্ষা প্রতিষ্ঠান ">শিক্ষা প্রতিষ্ঠান </option>
+              <option value=" বৃক্ষরোপন"> বৃক্ষরোপন</option>
+              <option value="জরুরী দুর্যোগ তহবিল">জরুরী দুর্যোগ তহবিল</option>
+
+              {/* <option value="এতিমখানা">এতিমখানা</option> */}
+              {/* <option value="মসজিদ ফান্ড">মসজিদ ফান্ড</option>
               <option value="ত্রাণ">ত্রাণ</option>
-              <option value="অন্যান্য">অন্যান্য</option>
+              <option value="অন্যান্য">অন্যান্য</option> */}
             </select>
           </div>
           {/* ইউজার লগইন না থাকলে নাম এবং আইডি ইনপুট দেখাবে */}
