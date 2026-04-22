@@ -74,7 +74,7 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
     }
   };
 
-  return (
+ return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
@@ -83,20 +83,18 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
               ? `আস-সালামু আলাইকুম, ${auth.user.name.split(" ")[0]}`
               : "দ্রুত দান করুন"}
           </h3>
-          <button className="close-btn" onClick={onClose}>
-            &times;
-          </button>
+          <button className="close-btn" onClick={onClose}>&times;</button>
         </div>
 
         <form onSubmit={handleSubmit} className="modal-form">
+          {/* ফান্ড সিলেক্ট ফিল্ড - এটি ফ্লোটিং হয় না সাধারণত, তাই স্ট্যান্ডার্ড রাখা হয়েছে */}
           <div className="form-group">
-            <label>তহবিল সিলেক্ট করুন</label>
+            <label className="select-label">তহবিল সিলেক্ট করুন</label>
             <select
               value={fund}
               onChange={(e) => setFund(e.target.value)}
               required
             >
-              {/* ভ্যালুগুলো ইংরেজি করা হয়েছে যাতে ডাটাবেস এরর না দেয় */}
               <option value="general_fund">সাধারণ তহবিল</option>
               <option value="sadakah">সাদাকাহ</option>
               <option value="zakat">জাকাত</option>
@@ -111,35 +109,45 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
 
           {!auth?.user && (
             <>
-              <div className="form-group">
+              <div className="floating-group">
                 <input
                   type="text"
-                  placeholder="আপনার নাম"
+                  id="name"
+                  className="floating-input"
+                  placeholder=" "
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
                 />
+                <label htmlFor="name" className="floating-label">আপনার নাম</label>
               </div>
-              <div className="form-group">
+
+              <div className="floating-group">
                 <input
                   type="text"
-                  placeholder="ফোন নম্বর অথবা ইমেইল"
+                  id="identifier"
+                  className="floating-input"
+                  placeholder=" "
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   required
                 />
+                <label htmlFor="identifier" className="floating-label">ফোন নম্বর অথবা ইমেইল</label>
               </div>
             </>
           )}
 
-          <div className="form-group">
+          <div className="floating-group">
             <input
               type="number"
-              placeholder="টাকার পরিমাণ (৳)"
+              id="amount"
+              className="floating-input"
+              placeholder=" "
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               required
             />
+            <label htmlFor="amount" className="floating-label">টাকার পরিমাণ (৳)</label>
           </div>
 
           <button

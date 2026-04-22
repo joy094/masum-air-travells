@@ -142,13 +142,16 @@ export const getAdminStatsController = async (req, res) => {
     // মূল কুয়েরি অবজেক্ট
     let searchQuery = {};
 
-    // ১. নাম বা ফোন নম্বর সার্চ লজিক
+    // ১. নাম, ইমেইল বা ফোন নম্বর সার্চ লজিক
     if (search) {
       searchQuery.$or = [
-        { phone: { $regex: search, $options: "i" } },
-        { name: { $regex: search, $options: "i" } },
+      { phone: { $regex: search, $options: "i" } },
+      { name: { $regex: search, $options: "i" } },
+      { email: { $regex: search, $options: "i" } },
       ];
     }
+
+    
 
     // ২. খাতের (Fund) ফিল্টার লজিক
     if (fund && fund !== "All") {

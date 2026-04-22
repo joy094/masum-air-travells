@@ -42,7 +42,7 @@ const AdminSearch = ({ search, setSearch, setPage }) => {
         <i className="fa-solid fa-magnifying-glass" style={styles.icon}></i>
         <input
           type="text"
-          placeholder="নাম বা ফোন নম্বর দিয়ে খুঁজুন..."
+          placeholder="নাম  ফোন  নম্বর বা ইমেইল দিয়ে খুঁজুন..."
           value={search}
           style={styles.input}
           onChange={(e) => {
