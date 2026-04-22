@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-
 const donationSchema = new mongoose.Schema(
   {
     user: {
@@ -29,24 +28,15 @@ const donationSchema = new mongoose.Schema(
       type: String,
       required: [true, "তহবিল বা খাতের নাম আবশ্যক"],
       enum: [
-        // "জাকাত",
-        // "সাদাকাহ",
-        // "এতিমখানা",
-        // "মসজিদ ফান্ড",
-        // "ত্রাণ",
-        // "অন্যান্য",
-
-
-        "সাধারন তহবিল",
-        "সাদাকাহ",
-        "জাকাত",
-        "লাইব্রেরি ",
-        " দাওয়া ও রিসার্চ ",
-        "জমি ক্রয়",
-        "শিক্ষা প্রতিষ্ঠান ",
-        " বৃক্ষরোপন",
-        "জরুরী দুর্যোগ তহবিল",
-        
+        "general_fund", // সাধারন তহবিল
+        "sadakah", // সাদাকাহ
+        "zakat", // জাকাত
+        "library", // লাইব্রেরি
+        "dawah_research", // দাওয়া ও রিসার্চ
+        "land_purchase", // জমি ক্রয়
+        "education", // শিক্ষা প্রতিষ্ঠান
+        "tree_plantation", // বৃক্ষরোপন
+        "emergency_disaster", // জরুরী দুর্যোগ তহবিল
       ],
     },
     paymentMethod: {

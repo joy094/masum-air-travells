@@ -1,3 +1,5 @@
+//src/components/pages/QuickDonateModal.jsx
+
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -12,14 +14,14 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
   const [name, setName] = useState("");
   const [identifier, setIdentifier] = useState(""); // ফোন বা ইমেইলের জন্য কমন স্টেট
   const [amount, setAmount] = useState("");
-  const [fund, setFund] = useState("সাদাকাহ");
+  // ডিফল্ট ভ্যালু ইংরেজি enum অনুযায়ী 'sadakah' করে দেওয়া হয়েছে
+  const [fund, setFund] = useState("sadakah");
   const [loading, setLoading] = useState(false);
 
-  // ইউজার লগইন থাকলে তার ডাটা দিয়ে স্টেট সিঙ্ক করা
+  // ইউজার লগইন থাকলে তার ডাটা দিয়ে স্টেট সিঙ্ক করা
   useEffect(() => {
     if (auth?.user) {
       setName(auth.user.name);
-      // ইউজার যা দিয়ে লগইন করেছে (ফোন বা ইমেইল) সেটিই আইডেন্টিফায়ার হিসেবে থাকবে
       setIdentifier(auth.user.phone || auth.user.email || "");
     }
   }, [auth?.user, isOpen]);
@@ -32,14 +34,12 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
       setLoading(true);
 
       const donationData = {
-        // লগইন থাকলে প্রোফাইলের নাম, না থাকলে ইনপুট বক্সের নাম
         name: auth?.user ? auth.user.name : name,
-        // লগইন থাকলে প্রোফাইলের ফোন/ইমেইল, না থাকলে ইনপুটের আইডেন্টিফায়ার
         identifier: auth?.user
           ? auth.user.phone || auth.user.email
           : identifier,
         amount,
-        fund,
+        fund, // এখানে এখন 'sadakah', 'zakat' ইত্যাদি ভ্যালু যাবে
       };
 
       const { data } = await axios.post(
@@ -48,7 +48,6 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
       );
 
       if (data?.success) {
-        // অটো-লগইন লজিক (যদি নতুন গেস্ট হয়)
         if (!auth?.token && data?.token) {
           setAuth({
             ...auth,
@@ -59,8 +58,6 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
         }
 
         toast.success(data.message);
-
-        // ইনপুট রিসেট
         setAmount("");
         if (!auth?.user) {
           setName("");
@@ -71,7 +68,7 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
         navigate("/dashboard/user");
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
+      toast.error(error.response?.data?.message || "কিছু ভুল হয়েছে");
     } finally {
       setLoading(false);
     }
@@ -87,8 +84,7 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
               : "দ্রুত দান করুন"}
           </h3>
           <button className="close-btn" onClick={onClose}>
-            {" "}
-            &times;{" "}
+            &times;
           </button>
         </div>
 
@@ -100,23 +96,19 @@ const QuickDonateModal = ({ isOpen, onClose }) => {
               onChange={(e) => setFund(e.target.value)}
               required
             >
-              <option value=" সাধারন তহবিল"> সাধারন তহবিল</option>
-              <option value="সাদাকাহ">সাদাকাহ</option>
-              <option value="জাকাত">জাকাত</option>
-              <option value="লাইব্রেরি ">লাইব্রেরি </option>
-              <option value=" দাওয়া ও রিসার্চ "> দাওয়া ও রিসার্চ </option>
-              <option value="জমি ক্রয়">জমি ক্রয়</option>
-              <option value="শিক্ষা প্রতিষ্ঠান ">শিক্ষা প্রতিষ্ঠান </option>
-              <option value=" বৃক্ষরোপন"> বৃক্ষরোপন</option>
-              <option value="জরুরী দুর্যোগ তহবিল">জরুরী দুর্যোগ তহবিল</option>
-
-              {/* <option value="এতিমখানা">এতিমখানা</option> */}
-              {/* <option value="মসজিদ ফান্ড">মসজিদ ফান্ড</option>
-              <option value="ত্রাণ">ত্রাণ</option>
-              <option value="অন্যান্য">অন্যান্য</option> */}
+              {/* ভ্যালুগুলো ইংরেজি করা হয়েছে যাতে ডাটাবেস এরর না দেয় */}
+              <option value="general_fund">সাধারণ তহবিল</option>
+              <option value="sadakah">সাদাকাহ</option>
+              <option value="zakat">জাকাত</option>
+              <option value="library">লাইব্রেরি</option>
+              <option value="dawah_research">দাওয়া ও রিসার্চ</option>
+              <option value="land_purchase">জমি ক্রয়</option>
+              <option value="education">শিক্ষা প্রতিষ্ঠান</option>
+              <option value="tree_plantation">বৃক্ষরোপন</option>
+              <option value="emergency_disaster">জরুরী দুর্যোগ তহবিল</option>
             </select>
           </div>
-          {/* ইউজার লগইন না থাকলে নাম এবং আইডি ইনপুট দেখাবে */}
+
           {!auth?.user && (
             <>
               <div className="form-group">
