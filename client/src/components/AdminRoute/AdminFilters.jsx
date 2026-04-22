@@ -33,11 +33,9 @@ const AdminFilters = ({
           <option value="library">লাইব্রেরি</option>
           <option value="dawah_research"> দাওয়া ও রিসার্চ</option>
           <option value="land_purchase">জমি ক্রয়</option>
-          <option value="land_purchase">শিক্ষা প্রতিষ্ঠান</option>
-          <option value="land_purchase"> বৃক্ষরোপন</option>
-          <option value="land_purchase">জরুরী দুর্যোগ তহবিল</option>
-
-          
+          <option value="education">শিক্ষা প্রতিষ্ঠান</option>
+          <option value="ltree_plantation"> বৃক্ষরোপন</option>
+          <option value="emergency_disaster">জরুরী দুর্যোগ তহবিল</option>
         </select>
       </div>
 
