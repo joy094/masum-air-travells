@@ -1,4 +1,8 @@
 /* --- Desktop Navigation --- */
+
+* {
+  font-family: "Hind Siliguri";
+}
 .header-nav {
   background: var(--white);
   height: 80px;
@@ -200,10 +204,10 @@
 .logout-btn-link {
   display: flex;
   align-items: center;
-  padding: 12px 15px;
+  padding: 5px 7px;
   text-decoration: none;
   color: var(--text-dark);
-  font-weight: 600;
+  font-weight: 500;
   border-radius: 10px;
   transition: 0.3s;
 }
@@ -222,8 +226,21 @@
 
 .drawer-links i {
   margin-right: 12px;
-  color: var(--accent);
+  color: var(--primary);
+
   width: 20px;
+}
+
+.sideBarLogo {
+  height: 30px;
+  width: auto;
+  display: flex;
+  
+  
+}
+.drawer-content {
+  box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+  border-radius: 0 20px 20px 0; /* ড্রয়ারের ডান পাশে একটু কার্ভ থাকলে প্রিমিয়াম লাগে */
 }
 
 .fa-right-from-bracket {
@@ -248,3 +265,5 @@
     justify-content: center;
   }
 }
+
+

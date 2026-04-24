@@ -50,7 +50,7 @@ const Header = () => {
             <NavLink to="/activities">কার্যক্রম</NavLink>
           </li>
 
-<li>
+          <li>
             <NavLink to="/membership">সদস্যপদ</NavLink>
           </li>
 
@@ -111,7 +111,16 @@ const Header = () => {
         ></div>
         <div className="drawer-content">
           <div className="drawer-header">
-            <h3>মেনু</h3>
+            <div className="sideBarLogo">
+              {" "}
+              <Link to="/" className="logo">
+                <img
+                  src="/Sabeel_logo_green.png"
+                  alt="logo"
+                  className="nav-logo-img"
+                />
+              </Link>
+            </div>
             <i
               className="fa-solid fa-xmark"
               onClick={() => setIsMenuOpen(false)}
@@ -123,7 +132,7 @@ const Header = () => {
                 <i className="fa-solid fa-home"></i>হোম
               </Link>
             </li>
-            
+
             <li>
               <Link to="/about" onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-circle-info"></i>আমাদের সম্পর্কে
@@ -134,14 +143,13 @@ const Header = () => {
                 <i className="fa-solid fa-layer-group"></i>কার্যক্রম
               </Link>
             </li>
-            
 
-                <li>
+            <li>
               <Link to="/membership " onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-user-check"></i> সদস্যপদ
               </Link>
             </li>
-<li>
+            <li>
               <Link to="/blog " onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-blog"></i> ব্লগ
               </Link>
