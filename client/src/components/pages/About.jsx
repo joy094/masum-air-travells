@@ -7,19 +7,19 @@ const About = () => {
       id: 1,
       name: "HAFEZ MAWLANA MD. MASUM BILLAH",
       designation: "PROPRIETOR",
-      image: "/img/Mashum.jpeg",
+      image: "/img/mashum.jpeg",
     },
     {
       id: 2,
       name: "MAWLANA MD. SHARIFUL ISLAM",
       designation: "MANAGER",
-      image: "/img/Shariful.jpeg",
+      image: "/img/shariful.jpeg",
     },
     {
       id: 3,
       name: "MD. ENAMUL KARIM (BBA-INC)",
       designation: "ACCOUNTANT",
-      image: "/img/Enamul.jpeg",
+      image: "/img/enamul.jpeg",
     },
   ];
 
