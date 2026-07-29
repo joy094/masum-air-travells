@@ -122,7 +122,7 @@ const Header = () => {
               {" "}
               <Link to="/" className="logo">
                 <img
-                  src="/final_logo.png"
+                  src="logo/final_logo.png"
                   alt="logo"
                   className="nav-logo-img"
                 />
