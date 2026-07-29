@@ -1,0 +1,244 @@
+/* Itinerary Section Base */
+.itinerary-section {
+  padding: 100px 20px;
+  background-color: #ffffff;
+}
+
+.itinerary-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header */
+.itinerary-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.itinerary-badge {
+  display: inline-block;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.itinerary-header h2 {
+  font-size: 2.5rem;
+  color: #0f172a;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.itinerary-header p {
+  color: #64748b;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Timeline Wrapper */
+.timeline-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Timeline Item */
+.timeline-item {
+  display: flex;
+  gap: 30px;
+  position: relative;
+}
+
+/* Marker (Icon + Line) */
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marker-icon {
+  width: 60px;
+  height: 60px;
+  background: #f1f5f9;
+  color: #10b981;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.highlight-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border-color: #10b981;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.marker-line {
+  width: 2px;
+  flex-grow: 1;
+  background: #e2e8f0;
+  margin-top: 10px;
+}
+
+.timeline-item:last-child .marker-line {
+  display: none; /* শেষ আইটেমের নিচে লাইন থাকবে না */
+}
+
+/* Content Card */
+.timeline-content {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 30px;
+  border-radius: 20px;
+  flex-grow: 1;
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  border-color: #10b981;
+  box-shadow: 0 15px 35px rgba(16, 185, 129, 0.1);
+  background: #ffffff;
+}
+
+/* Highlight Card Style (9 Zilhajj) */
+.highlight-card {
+  background: #ffffff;
+  border: 2px solid #10b981;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+}
+
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pkg-group {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.date-tag {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.timeline-title {
+  font-size: 1.3rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.timeline-desc {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Footer Note Box */
+.itinerary-footer-note {
+  margin-top: 50px;
+  background: #093028; /* ইসলামিক ডার্ক থিম */
+  color: #e2e8f0;
+  padding: 25px 30px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-left: 5px solid #10b981;
+}
+
+.itinerary-footer-note i {
+  font-size: 2rem;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.itinerary-footer-note p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.itinerary-footer-note strong {
+  color: #ffffff;
+}
+
+/* Animations */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+.delay-2 {
+  animation-delay: 0.4s;
+}
+.delay-3 {
+  animation-delay: 0.6s;
+}
+.delay-4 {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .itinerary-header h2 {
+    font-size: 2rem;
+  }
+
+  .timeline-item {
+    gap: 15px;
+  }
+
+  .marker-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+
+  .timeline-content {
+    padding: 20px;
+  }
+
+  .itinerary-footer-note {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}

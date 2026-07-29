@@ -20,7 +20,7 @@ const Login = () => {
     e.preventDefault();
     try {
       // ব্যাকএন্ডে identifier হিসেবে ডাটা পাঠানো হচ্ছে
-      const { data } = await axios.post("/api/v1/auth/send-otp", {
+      const { data } = await axios.post("demo/api/v1/auth/send-otp", {
         identifier,
       });
       if (data?.success) {
@@ -108,8 +108,7 @@ const Login = () => {
             <div className="login-info-note">
               <i className="fa-solid fa-circle-info"></i>
               <p>
-                আমাদের এখানে আলাদা রেজিস্ট্রেশন করার প্রয়োজন নেই। প্রথমবার
-                <b> 'দ্রুত দান'</b> করলেই আপনার প্রোফাইল তৈরি হয়ে যাবে।
+                আমাদের এখানে আলাদা রেজিস্ট্রেশন করার প্রয়োজন নেই। 
               </p>
             </div>
           </form>

@@ -1,127 +1,193 @@
+/* Blog Section Base */
+.blog-section {
+  padding: 100px 20px;
+  background-color: #f8fafc;
+}
+
 .blog-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 20px;
-  font-family: "Hind Siliguri", sans-serif;
 }
 
+/* Header */
 .blog-header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 60px;
+}
+
+.blog-badge {
+  display: inline-block;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
 }
 
 .blog-header h1 {
-  color: #004731;
   font-size: 2.5rem;
-  margin-bottom: 10px;
+  color: #0f172a;
+  font-weight: 800;
+  margin-bottom: 15px;
 }
 
 .blog-header p {
-  color: #666;
+  color: #64748b;
   font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-/* ব্লগের গ্রিড লেআউট */
+/* Blog List Grid */
 .blog-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 30px;
 }
 
+/* Blog Card */
 .blog-card {
-  background: #fff;
-  border-radius: 15px;
+  background: #ffffff;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
-  border: 1px solid #eee;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .blog-card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
 }
 
-/* ইমেজ সেকশন */
+/* Blog Image Container */
 .blog-image {
   position: relative;
   height: 220px;
+  overflow: hidden;
 }
 
 .blog-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-image img {
+  transform: scale(1.1);
 }
 
 .blog-category {
   position: absolute;
   top: 15px;
   left: 15px;
-  background: #d4af37; /* গোল্ডেন */
-  color: #004731;
+  background: #10b981;
+  color: #ffffff;
   padding: 5px 15px;
   border-radius: 20px;
   font-size: 0.85rem;
-  font-weight: bold;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
 }
 
-/* টেক্সট সেকশন */
+/* Blog Info Content */
 .blog-info {
   padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 .blog-date {
   font-size: 0.9rem;
-  color: #888;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.blog-info h2 {
-  font-size: 1.4rem;
-  color: #333;
-  margin-bottom: 15px;
-  line-height: 1.4;
-  height: 60px; /* টাইটেল যেন এক লাইনে থাকে */
-  overflow: hidden;
-}
-
-.blog-info p {
-  color: #666;
-  font-size: 1rem;
-  margin-bottom: 20px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* রিড মোর বাটন */
-.read-more-btn {
-  background: none;
-  border: none;
-  color: #004731;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-  padding: 0;
+  color: #64748b;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.blog-date i {
+  color: #10b981;
+}
+
+.blog-info h2 {
+  font-size: 1.3rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.blog-info p {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+/* Read More Button */
+.read-more-btn {
+  background: transparent;
+  border: none;
+  color: #10b981;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
   transition: gap 0.3s ease;
+  width: fit-content;
 }
 
 .read-more-btn:hover {
   gap: 15px;
-  color: #d4af37;
+  color: #059669;
+}
+
+/* Animations */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.3s;
+}
+.delay-3 {
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .blog-list {
-    grid-template-columns: 1fr;
-  }
   .blog-header h1 {
     font-size: 2rem;
+  }
+
+  .blog-list {
+    grid-template-columns: 1fr;
   }
 }

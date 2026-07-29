@@ -1,91 +1,87 @@
-//src/components/pages/Footer.jsx
-
+import React from "react";
 import "./Footer.css";
 import { Link } from "react-router-dom";
 
 const Footer = () => (
-  <footer>
+  <footer className="footer-section">
     <div className="footer-grid">
+      {/* 1st Column: About Agency & Socials */}
       <div className="footer-col">
-        <h4>সাবিল ফাউন্ডেশন</h4>
+        <h4>মাছুম এয়ার ট্রাভেলস্</h4>
         <p>
-          মানবতার কল্যাণে একটি অতন্দ্র প্রহরী। আমাদের সাথে আপনার একটি ক্ষুদ্র
-          অবদান অনেক বড় পরিবর্তন আনতে পারে।
+          দীর্ঘ ২৪ বছরের অভিজ্ঞতা ও বিশ্বস্ততার সাথে আল্লাহর মেহমানদের সেবায় নিয়োজিত একটি স্বনামধন্য হজ্জ ও উমরাহ এজেন্সি। (হজ লাইসেন্স নং-১০১২)
         </p>
+        <div className="social-icons">
+          <a href="#" aria-label="Facebook">
+            <i className="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="WhatsApp">
+            <i className="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <i className="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <i className="fa-brands fa-linkedin"></i>
+          </a>
+        </div>
       </div>
 
-      <div class="social-icons">
-        <a href="#">
-          <i className="fa-brands fa-facebook-f"></i>
-        </a>
-
-        <a href="#">
-          <i className="fa-brands fa-whatsapp"></i>
-        </a>
-
-        <a href="#">
-          <i className="fa-brands fa-youtube"></i>
-        </a>
-        <a href="#">
-          <i className="fa-brands fa-linkedin"></i>
-        </a>
-      </div>
+      {/* 2nd Column: Quick Links */}
       <div className="footer-col">
-        <h4>লিংকসমূহ</h4>
+        <h4>প্রয়োজনীয় লিংক</h4>
         <ul>
           <li>
-            {" "}
-            <Link to="/membership" className="footer-link">
-              সদস্যপদ
+            <Link to="/packages" className="footer-link">
+              প্যাকেজসমূহ
             </Link>
           </li>
           <li>
-            {" "}
-            <Link to="/volunteer" className="footer-link">
-              স্বেচ্ছাসেবক
+            <Link to="/itinerary" className="footer-link">
+              হজ্জের আমলসমূহ
             </Link>
           </li>
           <li>
-            {" "}
-            <Link to="/careers" className="footer-link">
-              ক্যারিয়ার
+            <Link to="/terms-and-conditions" className="footer-link">
+              নিয়মাবলী ও শর্তাবলী
             </Link>
           </li>
           <li>
-            {" "}
             <Link to="/gallery" className="footer-link">
-              গ্যালারি
+              ফটো গ্যালারি
             </Link>
           </li>
-
           <li>
-            {" "}
-            <Link to="/blog" className="footer-link">
-              ব্লগ 
+            <Link to="/about" className="footer-link">
+              আমাদের সম্পর্কে
             </Link>
           </li>
         </ul>
       </div>
 
+      {/* 3rd Column: Contact Info */}
       <div className="footer-col">
         <h4>যোগাযোগ</h4>
         <ul className="contact-list">
           <li>
-            <i className="fa-solid fa-location-dot" /> হোল্ডিং নম্বর- ৮/১৬(৪র্থ
-            তলা), লালমাটিয়া হাউজিং সোসাইটি, মোহাম্মদপুর, ঢাকা উত্তর সিটি
-            কর্পোরেশন, ঢাকা- ১২০৭, বাংলাদেশ
+            <i className="fa-solid fa-location-dot" /> 
+            <span>৫১/৯, দক্ষিন বাসাবো, এমবিট খান ভিলা (২য় তলা), রুম-১/এ, সবুজবাগ, ঢাকা-১২১৪।</span>
           </li>
           <li>
-            <i className="fa-solid fa-phone" /> +৮৮০ ১২৩৪ ৫৬৭৮৯০
+            <i className="fa-solid fa-phone" /> 
+            <span>০১৭১১-১৮৯৩৬২, <br/> ০১৯১৩-৩৭৬২৩৩</span>
           </li>
           <li>
-            <i className="fa-solid fa-envelope" /> info@sabeelfoundationbd.org
+            <i className="fa-solid fa-envelope" /> 
+            <span>masumairtravels@yahoo.com</span>
           </li>
         </ul>
       </div>
     </div>
+
+    {/* Footer Bottom */}
     <div className="footer-bottom">
-      © ২০২৬ সাবিল ফাউন্ডেশন| মানবতার কল্যাণে।
+      © ২০২৬ মাছুম এয়ার ট্রাভেলস্ | সর্বস্বত্ব সংরক্ষিত।
     </div>
   </footer>
 );

@@ -6,122 +6,187 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     subject: "",
     message: "",
   });
 
-  const handleSubmit = (e) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // এখানে আপনি চাইলে আপনার ব্যাকএন্ডে মেসেজ পাঠানোর এপিআই কল করতে পারেন
-    toast.success("আপনার মেসেজটি সফলভাবে পাঠানো হয়েছে!");
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setLoading(true);
+
+    try {
+      // TODO: এখানে আপনার প্রি-বুকিং বা কন্টাক্ট ব্যাকএন্ড API কানেক্ট করবেন
+      // যেমন: const response = await axios.post('YOUR_API_ENDPOINT', formData);
+
+      // ডেমো সাকসেস রেসপন্স
+      setTimeout(() => {
+        toast.success(
+          "আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে! খুব শীঘ্রই আমরা যোগাযোগ করব।",
+        );
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        });
+        setLoading(false);
+      }, 1000);
+    } catch (error) {
+      toast.error("দুঃখিত, মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।");
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="contact-container">
-      <div className="contact-header">
-        <h1>যোগাযোগ করুন</h1>
-        <p>
-          সাবিল ফাউন্ডেশন সম্পর্কে যেকোনো জিজ্ঞাসা বা পরামর্শের জন্য আমাদের
-          লিখুন
-        </p>
-      </div>
-
-      <div className="contact-wrapper">
-        {/* কন্টাক্ট ইনফো কার্ডস */}
-        <div className="contact-info">
-          <div className="info-card">
-            <i className="fa-solid fa-location-dot"></i>
-            <div>
-              <h4>ঠিকানা</h4>
-              <p>
-                হোল্ডিং নম্বর- ৮/১৬(৪র্থ তলা), লালমাটিয়া হাউজিং সোসাইটি,
-                মোহাম্মদপুর, ঢাকা উত্তর সিটি কর্পোরেশন, ঢাকা- ১২০৭, বাংলাদেশ
-              </p>
-            </div>
-          </div>
-
-          <div className="info-card">
-            <i className="fa-solid fa-phone-volume"></i>
-            <div>
-              <h4>ফোন</h4>
-              <p>+৮৮০ ১৭১২৩৪৫৬৭৮</p>
-            </div>
-          </div>
-
-          <div className="info-card">
-            <i className="fa-solid fa-envelope-open-text"></i>
-            <div>
-              <h4>ইমেইল</h4>
-              <a >info@sabeelfoundation.org</a>
-            </div>
-          </div>
-
-          <div className="social-links">
-            <a href="#">
-              <i className="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="#">
-              <i className="fa-brands fa-whatsapp"></i>
-            </a>
-            <a href="#">
-              <i className="fa-brands fa-youtube"></i>
-            </a>
-
-            <a href="#">
-              <i className="fa-brands fa-linkedin"></i>
-            </a>
-          </div>
+    <section className="contact-section">
+      <div className="contact-container">
+        <div className="contact-header animate-fade-up">
+          <span className="contact-badge">যোগাযোগ করুন</span>
+          <h1>আমাদের সাথে যোগাযোগ করুন</h1>
+          <p>
+            হজ্জ ও উমরাহ প্যাকেজ বা যেকোনো তথ্যের জন্য আমাদের অফিস বা নম্বরে
+            যোগাযোগ করতে পারেন।
+          </p>
         </div>
 
-        {/* কন্টাক্ট ফর্ম */}
-        <div className="contact-form-section">
-          <form onSubmit={handleSubmit} className="contact-form">
-            <div className="input-group">
-              <input
-                type="text"
-                placeholder="আপনার নাম"
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                required
-              />
-              <input
-                type="email"
-                placeholder="আপনার ইমেইল"
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                required
-              />
+        <div className="contact-wrapper">
+          {/* কন্টাক্ট ইনফো কার্ডস */}
+          <div className="contact-info animate-fade-right">
+            <div className="info-card">
+              <div className="info-icon">
+                <i className="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4>অফিসের ঠিকানা</h4>
+                <p>
+                  ৫১/৯, দক্ষিন বাসাবো, এমবিট খান ভিলা (২য় তলা), রুম-১/এ,
+                  সবুজবাগ, ঢাকা-১২১৪।
+                </p>
+              </div>
             </div>
-            <input
-              type="text"
-              placeholder="বিষয়"
-              value={formData.subject}
-              onChange={(e) =>
-                setFormData({ ...formData, subject: e.target.value })
-              }
-              required
-            />
-            <textarea
-              placeholder="আপনার বার্তা..."
-              rows="5"
-              value={formData.message}
-              onChange={(e) =>
-                setFormData({ ...formData, message: e.target.value })
-              }
-              required
-            ></textarea>
-            <button type="submit" className="contact-submit-btn">
-              মেসেজ পাঠান <i className="fa-solid fa-paper-plane"></i>
-            </button>
-          </form>
+
+            <div className="info-card">
+              <div className="info-icon">
+                <i className="fa-solid fa-phone-volume"></i>
+              </div>
+              <div>
+                <h4>মোবাইল নম্বর</h4>
+                <p>০১৭১১-১৮৯৩৬২, ০১৯১৩-৩৭৬২৩৩</p>
+              </div>
+            </div>
+
+            <div className="info-card">
+              <div className="info-icon">
+                <i className="fa-solid fa-envelope-open-text"></i>
+              </div>
+              <div>
+                <h4>ইমেইল ঠিকানা</h4>
+                <a href="mailto:masumairtravels@yahoo.com">
+                  masumairtravels@yahoo.com
+                </a>
+              </div>
+            </div>
+
+            <div className="social-links">
+              <a href="#" aria-label="Facebook">
+                <i className="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="#" aria-label="WhatsApp">
+                <i className="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <i className="fa-brands fa-youtube"></i>
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <i className="fa-brands fa-linkedin"></i>
+              </a>
+            </div>
+          </div>
+
+          {/* কন্টাক্ট ফর্ম */}
+          <div className="contact-form-section animate-fade-left">
+            <form onSubmit={handleSubmit} className="contact-form">
+              <h3>আপনার বার্তা পাঠান</h3>
+
+              <div className="input-row">
+                <div className="input-group">
+                  <input
+                    type="text"
+                    placeholder="আপনার নাম"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="input-group">
+                  <input
+                    type="email"
+                    placeholder="আপনার ইমেইল"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="input-row">
+                <div className="input-group">
+                  <input
+                    type="tel"
+                    placeholder="মোবাইল নম্বর"
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="input-group">
+                  <input
+                    type="text"
+                    placeholder="বিষয় (যেমন: হজ্জ প্যাকেজ)"
+                    value={formData.subject}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="input-group">
+                <textarea
+                  placeholder="আপনার বার্তা বা জিজ্ঞাসা লিখুন..."
+                  rows="5"
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                className="contact-submit-btn"
+                disabled={loading}
+              >
+                {loading ? "পাঠানো হচ্ছে..." : "মেসেজ পাঠান"}{" "}
+                <i className="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

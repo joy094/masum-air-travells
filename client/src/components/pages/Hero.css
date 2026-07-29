@@ -1,35 +1,222 @@
-.hero-container {
-  background:
-    linear-gradient(rgba(0, 77, 64, 0.85), rgba(0, 77, 64, 0.85)),
-    url("https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=1200");
+/* Hero Section Container */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=2070&auto=format&fit=crop"); /* পবিত্র কাবার একটি সুন্দর ডেমো ছবি */
   background-size: cover;
   background-position: center;
-  height: 450px;
+  background-attachment: fixed; /* প্যারালাক্স ফিল দেওয়ার জন্য */
+  color: #ffffff;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Gradient Overlay for Text Readability */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(9, 48, 40, 0.8) 100% /* হালকা সবুজ/কালো মিক্স ইসলামিক ভাইব */
+  );
+  z-index: 1;
+}
+
+/* Content Container */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+/* Badge Style */
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #e0f2fe;
+}
+
+/* Typography */
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  color: #e2e8f0;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Button Group */
+.hero-btn-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: #10b981; /* সুন্দর ইসলামিক সবুজ */
+  color: #fff;
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-primary:hover {
+  background: #059669;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn-primary .btn-icon {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .btn-icon {
+  transform: translateX(5px);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 13px 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #fff;
+  color: #093028;
+  transform: translateY(-5px);
+}
+
+/* Trust Indicators */
+.trust-indicators {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 20px;
+}
+
+.trust-indicators span {
+  display: flex;
   align-items: center;
-  text-align: center;
-  color: white;
-  padding: 10px;
+  gap: 5px;
 }
 
-.hero-content h1 {
-  font-size: 2.8rem;
-  margin-bottom: 15px;
-}
-.hero-content p {
-  font-size: 1.1rem;
-  max-width: 650px;
-  opacity: 0.9;
-  margin: 0 auto;
+/* =========================================
+   🪄 ANIMATIONS (The Magic CSS)
+   ========================================= */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
 }
 
+.animate-slide-down {
+  opacity: 0;
+  animation: slideDown 0.8s ease-out forwards;
+}
+
+/* Animation Delays */
+.delay-1 {
+  animation-delay: 0.3s;
+}
+.delay-2 {
+  animation-delay: 0.6s;
+}
+.delay-3 {
+  animation-delay: 0.9s;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   📱 RESPONSIVE DESIGN (For Mobile & Tablets)
+   ========================================= */
 @media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 1.8rem;
+  .hero-title {
+    font-size: 2.2rem;
   }
 
-  .hero-container {
-    height: 270px;
+  .hero-subtitle {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+
+  .hero-btn-group {
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 20px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .trust-indicators {
+    flex-direction: column;
+    gap: 10px;
   }
 }

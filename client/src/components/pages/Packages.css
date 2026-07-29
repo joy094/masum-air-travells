@@ -1,0 +1,213 @@
+/* Packages Section */
+.packages-section {
+  padding: 80px 20px;
+  background-color: #f8fafc; /* খুব হালকা সুন্দর একটি ব্যাকগ্রাউন্ড */
+  text-align: center;
+}
+
+/* Section Header */
+.section-header {
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #0f172a;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Grid Layout */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center; /* Featured কার্ডকে মাঝে বড় দেখানোর জন্য */
+}
+
+/* Base Card Style */
+.package-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+/* Hover Effect on Card */
+.package-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15); /* সবুজাভ শ্যাডো */
+  border-color: #10b981;
+}
+
+/* Featured Card (Group-A) */
+.featured-card {
+  border: 2px solid #10b981;
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+  z-index: 1;
+}
+
+.featured-card:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+/* Popular Badge */
+.popular-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pkg-group {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.pkg-badge {
+  background: #e0f2fe;
+  color: #0284c7;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Pricing */
+.card-price {
+  margin-bottom: 30px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 20px;
+}
+
+.card-price h3 {
+  font-size: 2.2rem;
+  color: #10b981;
+  margin: 0 0 5px 0;
+}
+
+.card-price span {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* Features List */
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 35px 0;
+}
+
+.card-features li {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  color: #475569;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.card-features .icon {
+  margin-right: 12px;
+  font-size: 1.2rem;
+}
+
+/* Booking Buttons */
+.btn-book {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-book-primary {
+  background: #10b981;
+  color: white;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-book-primary:hover {
+  background: #059669;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
+}
+
+.btn-book-secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.btn-book-secondary:hover {
+  background: #10b981;
+  color: white;
+}
+
+/* Animations */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+.delay-2 {
+  animation-delay: 0.4s;
+}
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive fixes */
+@media (max-width: 992px) {
+  .featured-card {
+    transform: scale(1);
+  }
+  .featured-card:hover {
+    transform: translateY(-10px);
+  }
+}

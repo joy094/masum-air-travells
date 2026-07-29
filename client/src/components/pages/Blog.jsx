@@ -5,64 +5,70 @@ const Blog = () => {
   const blogs = [
     {
       id: 1,
-      title: "ইসলামের দৃষ্টিতে সদাকাহর গুরুত্ব ও ফজিলত",
+      title: "হজ্জ ও উমরাহ পালনের সঠিক নিয়ম ও গুরুত্বপূর্ণ টিপস",
       date: "১০ এপ্রিল, ২০২৬",
-      category: "ইসলামিক শিক্ষা",
+      category: "হজ্জ গাইডলাইন",
       image:
-        "https://images.unsplash.com/photo-1584551270941-62400e00888b?q=80&w=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1562194633-a4a96063f1a7?q=80&w=600&auto=format&fit=crop",
       excerpt:
-        "সদাকাহ বা দান কেবল সম্পদ কমায় না, বরং এটি আপদ-বিপদ থেকে রক্ষা করে এবং অন্তরে প্রশান্তি আনে...",
+        "পবিত্র হজ্জ বা উমরাহ পালনের পূর্বে ইরাম বাঁধা থেকে শুরু করে তাওয়াফ ও সাঈ করার নিয়মগুলো জেনে নেওয়া অত্যন্ত জরুরি। বিস্তারিত জানতে পড়ুন...",
     },
     {
       id: 2,
-      title: "আসন্ন রমজান উপলক্ষে খাদ্য সামগ্রী বিতরণ প্রজেক্ট",
+      title: "আসন্ন হজ্জ মৌসুম ২০২৬: আমাদের বিশেষ প্রস্তুতি ও সেবা",
       date: "০৫ এপ্রিল, ২০২৬",
-      category: "ইভেন্ট",
+      category: "এজেন্সি আপডেট",
       image:
-        "https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=600&auto=format&fit=crop",
       excerpt:
-        "পবিত্র রমজান মাসে অসহায় পরিবারের মুখে হাসি ফোটাতে আমরা নিয়েছি বিশেষ উদ্যোগ। আপনার ক্ষুদ্র দানে...",
+        "দীর্ঘ ২২ বছরের অভিজ্ঞতার আলোকে এ বছর হজ্জযাত্রীদের জন্য মক্কা ও মদিনায় রাখা হয়েছে উন্নত মানের আবাসন ও যাতায়াতের সুব্যবস্থা...",
     },
     {
       id: 3,
-      title: "জাকাত ক্যালকুলেটর: আপনার জাকাত যেভাবে হিসাব করবেন",
+      title: "মক্কা ও মদিনায় জিয়ারতের ঐতিহাসিক স্থানসমূহ",
       date: "০১ এপ্রিল, ২০২৬",
-      category: "গাইডলাইন",
+      category: "ভ্রমণ টিপস",
       image:
-        "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1587170629463-a7f3f7a34928?q=80&w=600&auto=format&fit=crop",
       excerpt:
-        "অনেকেই সঠিকভাবে জাকাত হিসাব করতে হিমশিম খান। সহজ কিছু নিয়মে আপনার সম্পদের পূর্ণ হিসাব জানুন এই ব্লগে...",
+        "পবিত্র মক্কা এবং মদিনা শরীফে জিয়ারত করার মতো ঐতিহাসিক স্থান যেমন জাবালে নূর, মাসজিদে কুবা ইত্যাদির ইতিহাস ও গুরুত্ব...",
     },
   ];
 
   return (
-    <div className="blog-container">
-      <div className="blog-header">
-        <h1>আমাদের ব্লগ ও আপডেট</h1>
-        <p>দ্বীনি আলোচনা এবং আমাদের কার্যক্রমের নিয়মিত খবরাখবর</p>
-      </div>
+    <section className="blog-section">
+      <div className="blog-container">
+        <div className="blog-header animate-fade-up">
+          <span className="blog-badge">আমাদের ব্লগ ও আপডেট</span>
+          <h1>হজ্জ ও উমরাহ বিষয়ক জরুরি নির্দেশিকা</h1>
+          <p>পবিত্র সফরকে সহজ ও সুন্দর করতে আমাদের নিয়মিত ব্লগ ও আপডেটগুলো পড়ুন</p>
+        </div>
 
-      <div className="blog-list">
-        {blogs.map((blog) => (
-          <article className="blog-card" key={blog.id}>
-            <div className="blog-image">
-              <img src={blog.image} alt={blog.title} loading="lazy" />
-              <span className="blog-category">{blog.category}</span>
-            </div>
-            <div className="blog-info">
-              <span className="blog-date">
-                <i className="fa-regular fa-calendar"></i> {blog.date}
-              </span>
-              <h2>{blog.title}</h2>
-              <p>{blog.excerpt}</p>
-              <button className="read-more-btn">
-                আরও পড়ুন <i className="fa-solid fa-arrow-right-long"></i>
-              </button>
-            </div>
-          </article>
-        ))}
+        <div className="blog-list">
+          {blogs.map((blog, index) => (
+            <article 
+              className={`blog-card animate-fade-up delay-${index + 1}`} 
+              key={blog.id}
+            >
+              <div className="blog-image">
+                <img src={blog.image} alt={blog.title} loading="lazy" />
+                <span className="blog-category">{blog.category}</span>
+              </div>
+              <div className="blog-info">
+                <span className="blog-date">
+                  <i className="fa-regular fa-calendar"></i> {blog.date}
+                </span>
+                <h2>{blog.title}</h2>
+                <p>{blog.excerpt}</p>
+                <button className="read-more-btn">
+                  আরও পড়ুন <i className="fa-solid fa-arrow-right-long"></i>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

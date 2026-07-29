@@ -1,31 +1,29 @@
 import React from "react";
+
+// ১. Hero কম্পোনেন্টটি ইমপোর্ট করা হলো
+// (Hero.jsx ফাইলটি যদি একই ফোল্ডারে থাকে তবে "./Hero", আর অন্য ফোল্ডারে থাকলে পাথ পরিবর্তন হবে)
 import Hero from "./Hero";
-import Activities from "./Activities";
- import "./HomePage.css"; // আপনার জয়েন বা অন্যান্য স্টাইলের জন্য
 
-const Home = () => {
+// আপনি চাইলে আপনার তৈরি করা অন্যান্য কম্পোনেন্টগুলোও এভাবে ইমপোর্ট করতে পারেন:
+// import Packages from './Packages';
+// import Gallery from './Gallery';
+// import Blog from './Blog';
+
+const Homepage = () => {
   return (
-    <>
+    <div className="homepage-wrapper">
+      {/* ২. হিরো সেকশনটি এখানে কল করা হলো */}
       <Hero />
-      <Activities />
 
-      {/* Join Us Section */}
-      <section
-        className="section-padding text-center"
-        style={{ background: "white" }}
-      >
-        <div className="section-header">
-          <h2>আমাদের সাথে যুক্ত হতে</h2>
-          <div className="divider"></div>
-        </div>
-        <div className="join-flex">
-          <button className="join-btn">দাতা </button>
-          <button className="join-btn">স্বেচ্ছাসেবক</button>
-          <button className="join-btn">ক্যারিয়ার</button>
-        </div>
-      </section>
-    </>
+      {/* 
+        ৩. এরপর একে একে আপনার অন্যান্য সেকশনগুলো নিচে কল করে দিতে পারেন।
+        যেমন: 
+        <Packages />
+        <Gallery />
+        <Blog />
+      */}
+    </div>
   );
 };
 
-export default Home;
+export default Homepage;

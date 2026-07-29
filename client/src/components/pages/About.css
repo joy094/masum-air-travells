@@ -1,123 +1,396 @@
-.about-container {
-  font-family: "Hind Siliguri", sans-serif;
-  color: #333;
-  line-height: 1.6;
-}
-
-/* Hero Section */
-.about-hero {
-  background: url("https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1200&auto=format&fit=crop")
-    no-repeat center center/cover;
-  height: 350px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.hero-overlay {
-  background: rgba(0, 71, 49, 0.7); /* ইসলামিক ডিপ গ্রিন ওভারলে */
-  padding: 40px;
-  border-radius: 10px;
-  color: #fff;
-}
-
-.hero-overlay h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
-}
-
-/* Content Sections */
-.about-content {
-  max-width: 1100px;
-  margin: 50px auto;
-  padding: 0 20px;
-}
-
+/* About Section Base */
 .about-section {
-  display: flex;
-  align-items: center;
-  gap: 50px;
-  margin-bottom: 80px;
+  padding: 100px 20px;
+  background-color: #ffffff;
+  overflow: hidden;
 }
 
-.about-section.reverse {
-  flex-direction: row-reverse;
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* =========================================
+   Left Side: Image & Decoration
+   ========================================= */
+.about-image-wrapper {
+  position: relative;
+  padding-right: 30px;
+  padding-bottom: 30px;
+}
+
+.about-main-image {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.5s ease;
+}
+
+.about-image-wrapper:hover .about-main-image {
+  transform: translateY(-10px);
+}
+
+.image-decoration {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  bottom: 0;
+  left: 30px;
+  background-color: #10b981;
+  border-radius: 20px;
+  z-index: 1;
+  opacity: 0.15;
+}
+
+.experience-badge {
+  position: absolute;
+  bottom: -15px;
+  left: -20px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: 20px 25px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 3px solid #ffffff;
+}
+
+.experience-badge .years {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.experience-badge .text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   Right Side: Content
+   ========================================= */
+.section-subtitle {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  display: inline-block;
+  padding: 5px 15px;
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: 30px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: #0f172a;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.section-title span {
+  color: #10b981;
+  font-size: 1.8rem;
 }
 
 .about-text {
-  flex: 1;
-}
-
-.about-text h2 {
-  color: #004731;
-  font-size: 2rem;
-  margin-bottom: 20px;
-  border-left: 5px solid #d4af37; /* গোল্ডেন বর্ডার */
-  padding-left: 15px;
-}
-
-.about-text p {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   text-align: justify;
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 20px;
 }
 
-.about-image {
-  flex: 1;
-}
-
-.about-image img {
-  width: 100%;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-}
-
-.about-image img:hover {
-  transform: scale(1.02);
-}
-
-/* Stats Section */
-.about-stats {
-  background: #f4fdf9;
-  display: flex;
-  justify-content: space-around;
-  padding: 40px;
-  border-radius: 20px;
-  margin-bottom: 80px;
+.text-center {
   text-align: center;
+  margin: 0 auto;
 }
 
-.stat-box h3 {
-  font-size: 2.5rem;
-  color: #004731;
-  margin-bottom: 5px;
+/* Achievements Grid */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
 }
 
-.stat-box p {
-  font-weight: bold;
-  color: #666;
+.achievement-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .about-section,
-  .about-section.reverse {
-    flex-direction: column;
-    text-align: center;
+.achievement-item:hover {
+  border-color: #10b981;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1);
+  transform: translateY(-5px);
+}
+
+.achievement-item i {
+  font-size: 2rem;
+  color: #10b981;
+  margin-bottom: 10px;
+}
+
+.achievement-item span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* =========================================
+   Team Section (New addition)
+   ========================================= */
+.team-section {
+  max-width: 1200px;
+  margin: 100px auto 0;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 80px;
+}
+
+.team-header {
+  margin-bottom: 50px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+/* Team Card Design */
+.team-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: all 0.4s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+}
+
+/* Team Image Box */
+.team-image-box {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-image-box img {
+  transform: scale(1.1);
+}
+
+/* Social Icons Overlay on Image Hover */
+.team-social-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(16, 185, 129, 0.8);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.team-card:hover .team-social-overlay {
+  opacity: 1;
+}
+
+.team-social-overlay a {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.team-social-overlay a:hover {
+  background: white;
+  color: #10b981;
+  transform: translateY(-3px);
+}
+
+/* Team Text Info */
+.team-name {
+  font-size: 1.15rem;
+  color: #0f172a;
+  font-weight: 800;
+  margin: 0 0 5px 0;
+}
+
+.team-designation {
+  font-size: 0.9rem;
+  color: #10b981;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   🪄 Animations
+   ========================================= */
+.animate-fade-right {
+  opacity: 0;
+  animation: fadeRight 1s ease-out forwards;
+}
+
+.animate-fade-left {
+  opacity: 0;
+  animation: fadeLeft 1s ease-out forwards;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: scaleIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.3s;
+}
+.delay-2 {
+  animation-delay: 0.6s;
+}
+.delay-3 {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
   }
-  .about-text h2 {
-    border-left: none;
-    border-bottom: 5px solid #d4af37;
-    display: inline-block;
-    padding-left: 0;
-    padding-bottom: 5px;
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
-  .about-hero {
-    height: 250px;
+}
+
+@keyframes fadeLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
   }
-  .hero-overlay h1 {
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   📱 Mobile Responsive
+   ========================================= */
+@media (max-width: 992px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .experience-badge {
+    left: 10px;
+    bottom: -20px;
+    padding: 15px 20px;
+  }
+
+  .team-section {
+    margin-top: 60px;
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 576px) {
+  .section-title {
     font-size: 1.8rem;
+  }
+
+  .section-title span {
+    font-size: 1.4rem;
+  }
+
+  .experience-badge .years {
+    font-size: 2rem;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
   }
 }

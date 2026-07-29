@@ -6,7 +6,7 @@ import { useAuth } from "../../context/auth";
 import { toast } from "react-toastify";
 import axios from "axios";
 import "./Header.css";
-import QuickDonateModal from "./QuickDonateModal";
+import QuickBookingModal from "./QuickBookingModal";
 
 const Header = () => {
   const [auth, setAuth] = useAuth();
@@ -33,7 +33,7 @@ const Header = () => {
 
         <Link to="/" className="logo">
           {/* <i className="fa-solid fa-hands-praying" /> */}
-          <img src="/Sabeel_logo_green.png" alt="logo" />
+          <img src="/final_logo.png" alt="logo" />
           {/* SABEEL FOUNDATION */}
         </Link>
 
@@ -44,15 +44,18 @@ const Header = () => {
           </li>
 
           <li>
+            <NavLink to="/packages">প্যাকেজ</NavLink>
+          </li>
+          <li>
             <NavLink to="/about">আমাদের সম্পর্কে</NavLink>
           </li>
           <li>
-            <NavLink to="/activities">কার্যক্রম</NavLink>
+            <NavLink to="/itinerary">হজের আমলসমূহ</NavLink>
           </li>
 
-          <li>
+          {/* <li>
             <NavLink to="/membership">সদস্যপদ</NavLink>
-          </li>
+          </li> */}
 
           <li>
             <NavLink to="/gallery">গ্যালারি</NavLink>
@@ -64,6 +67,10 @@ const Header = () => {
           <li>
             <NavLink to="/contact">যোগাযোগ</NavLink>
           </li>
+          <li>
+            <NavLink to="/terms-and-conditions">শর্তাবলী</NavLink>
+          </li>
+          
 
           {/* প্রোফাইল এবং লগইন/লগআউট লজিক */}
           {auth?.user ? (
@@ -93,14 +100,14 @@ const Header = () => {
           )}
         </ul>
 
-        <div className="nav-right">
+        {/* <div className="nav-right">
           <button
             onClick={() => setShowModal(true)}
             className="btn-donate-main"
           >
             ডোনেশন
           </button>
-        </div>
+        </div> */}
       </nav>
 
       {/* --- বাম পাশের সাইড মেনু (Drawer) --- */}
@@ -115,7 +122,7 @@ const Header = () => {
               {" "}
               <Link to="/" className="logo">
                 <img
-                  src="/Sabeel_logo_green.png"
+                  src="/final_logo.png"
                   alt="logo"
                   className="nav-logo-img"
                 />
@@ -139,16 +146,16 @@ const Header = () => {
               </Link>
             </li>
             <li>
-              <Link to="/activities" onClick={() => setIsMenuOpen(false)}>
-                <i className="fa-solid fa-layer-group"></i>কার্যক্রম
+              <Link to="/itinerary" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-kaaba"></i>হজ্জের আমলসমূহ
               </Link>
             </li>
 
-            <li>
+            {/* <li>
               <Link to="/membership " onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-user-check"></i> সদস্যপদ
               </Link>
-            </li>
+            </li> */}
             <li>
               <Link to="/blog " onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-blog"></i> ব্লগ
@@ -159,6 +166,16 @@ const Header = () => {
                 <i className="fa-solid fa-envelope"></i> যোগাযোগ
               </Link>
             </li>
+
+            <li>
+              <Link
+                to="/terms-and-conditions"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <i className="fa-solid fa-file-contract"></i> শর্তাবলী
+              </Link>
+            </li>
+
             {auth?.user ? (
               <li className="logout-btn-link" onClick={handleLogout}>
                 {" "}
@@ -181,9 +198,9 @@ const Header = () => {
           <i className="fa-solid fa-house" />
           <span>হোম</span>
         </NavLink>
-        <NavLink to="/activities" className="bottom-nav-item">
-          <i className="fa-solid fa-layer-group" />
-          <span>কার্যক্রম</span>
+        <NavLink to="/itinerary" className="bottom-nav-item">
+          <i className="fa-solid fa-kaaba" />
+          <span>ইটিনেরি</span>
         </NavLink>
 
         <div
@@ -191,14 +208,14 @@ const Header = () => {
           onClick={() => setShowModal(true)}
         >
           <div className="donate-circle">
-            <i className="fa-solid fa-hand-holding-heart" />
+            <i className="fa-solid fa-calendar-check" />
           </div>
-          <span>দ্রুত দান</span>
+          <span>প্রি-বুকিং</span>
         </div>
 
-        <NavLink to="/gallery" className="bottom-nav-item">
-          <i className="fa-solid fa-images" />
-          <span>গ্যালারি</span>
+        <NavLink to="/packages" className="bottom-nav-item">
+          <i className="fa-solid fa-box-open" />
+          <span>প্যাকেজ</span>
         </NavLink>
 
         {/* ডান পাশে একাউন্ট বাটন */}
@@ -223,7 +240,7 @@ const Header = () => {
         </NavLink>
       </div>
 
-      <QuickDonateModal
+      <QuickBookingModal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
       />
