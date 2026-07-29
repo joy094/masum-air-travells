@@ -161,6 +161,12 @@ const Header = () => {
                 <i className="fa-solid fa-blog"></i> ব্লগ
               </Link>
             </li>
+
+            <li>
+              <Link to="/gallery" onClick={() => setIsMenuOpen(false)}>
+                <i className="fa-solid fa-image"></i> গ্যালারি
+              </Link>
+            </li> 
             <li>
               <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
                 <i className="fa-solid fa-envelope"></i> যোগাযোগ
