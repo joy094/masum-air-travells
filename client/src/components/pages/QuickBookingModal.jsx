@@ -102,9 +102,17 @@ const QuickBookingModal = ({ isOpen, onClose, selectedPackage }) => {
               <option value="গ্রুপ-বি (৬,৫০,০০০/-)">
                 গ্রুপ-বি (৬,৫০,০০০/-) - স্ট্যান্ডার্ড
               </option>
+
+
               <option value="গ্রুপ-সি (৫,৮৫,০০০/-)">
                 গ্রুপ-সি (৫,৮৫,০০০/-) - ইকোনমি
               </option>
+              <option value="গ্রুপ-ডি (৫,১৫,০০০/-)">
+                গ্রুপ-ডি (৫,১৫,০০০/-) - ইকোনমি
+              </option>
+
+
+              
             </select>
           </div>
 

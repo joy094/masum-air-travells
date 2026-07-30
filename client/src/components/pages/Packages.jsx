@@ -43,7 +43,22 @@ const Packages = () => {
       madinah: '৮০০ মিটার (মসজিদে নববী)',
       isFeatured: false,
       delay: 'delay-3'
+    },
+
+
+ {
+      id: 4,
+      group: 'গ্রুপ-ডি',
+      badge: 'ইকোনমি',
+      packageNameValue: 'গ্রুপ-ডি (৫,১৫,০০০/-)',
+      price: '৫,১৫,০০০/-',
+      duration: '৪০-৪৫ দিন',
+      makkah: '৭০০ মিটার (হারাম শরীফ)',
+      madinah: '৮০০ মিটার (মসজিদে নববী)',
+      isFeatured: false,
+      delay: 'delay-3'
     }
+
   ];
 
   // ২. বুকিং বাটনে ক্লিক করলে যে ফাংশনটি কল হবে

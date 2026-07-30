@@ -69,7 +69,7 @@ const Footer = () => (
           </li>
           <li>
             <i className="fa-solid fa-phone" /> 
-            <span>০১৭১১-১৮৯৩৬২, <br/> ০১৯১৩-৩৭৬২৩৩</span>
+            <span>+88 01304346947, <br/> +88 01913-376233</span>
           </li>
           <li>
             <i className="fa-solid fa-envelope" /> 
