@@ -1,178 +1,241 @@
-/* Packages Section */
 .packages-section {
   padding: 80px 20px;
-  background-color: #f8fafc; /* খুব হালকা সুন্দর একটি ব্যাকগ্রাউন্ড */
-  text-align: center;
+  background-color: #f8fafc;
+  font-family: inherit;
 }
 
-/* Section Header */
-.section-header {
-  margin-bottom: 60px;
-}
-
-.section-title {
-  font-size: 2.5rem;
-  color: #0f172a;
-  margin-bottom: 15px;
-  font-weight: 800;
-}
-
-.section-subtitle {
-  font-size: 1.1rem;
-  color: #64748b;
-  max-width: 600px;
+.packages-container {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Grid Layout */
+/* Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-badge {
+  display: inline-block;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: #0f172a;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Package Grid */
 .packages-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
-  align-items: center; /* Featured কার্ডকে মাঝে বড় দেখানোর জন্য */
+  margin-bottom: 60px;
 }
 
-/* Base Card Style */
+/* Package Card */
 .package-card {
   background: #ffffff;
   border-radius: 20px;
-  padding: 40px 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
   border: 1px solid #e2e8f0;
-  text-align: left;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  overflow: hidden;
 }
 
-/* Hover Effect on Card */
 .package-card:hover {
-  transform: translateY(-15px);
-  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15); /* সবুজাভ শ্যাডো */
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
   border-color: #10b981;
 }
 
-/* Featured Card (Group-A) */
-.featured-card {
-  border: 2px solid #10b981;
-  transform: scale(1.05);
-  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
-  z-index: 1;
-}
-
-.featured-card:hover {
-  transform: scale(1.05) translateY(-10px);
-}
-
-/* Popular Badge */
 .popular-badge {
   position: absolute;
-  top: -15px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #10b981, #059669);
+  top: 15px;
+  right: -35px;
+  background: #ef4444;
   color: white;
-  padding: 8px 20px;
-  border-radius: 30px;
-  font-size: 0.9rem;
-  font-weight: bold;
-  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
-}
-
-/* Card Header */
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.pkg-group {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #0f172a;
-}
-
-.pkg-badge {
-  background: #e0f2fe;
-  color: #0284c7;
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: 5px 40px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: bold;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* Pricing */
-.card-price {
-  margin-bottom: 30px;
-  border-bottom: 1px dashed #cbd5e1;
-  padding-bottom: 20px;
+.pkg-header {
+  background: linear-gradient(135deg, #093028, #10b981);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
 }
 
-.card-price h3 {
-  font-size: 2.2rem;
-  color: #10b981;
-  margin: 0 0 5px 0;
+.pkg-header h3 {
+  font-size: 1.8rem;
+  margin: 0 0 10px 0;
 }
 
-.card-price span {
-  color: #64748b;
+.pkg-price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fde047;
+}
+
+.pkg-price-text {
   font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 5px;
 }
 
-/* Features List */
-.card-features {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 35px 0;
-}
-
-.card-features li {
-  margin-bottom: 15px;
-  font-size: 1rem;
-  color: #475569;
+.pkg-body {
+  padding: 25px 20px;
+  flex-grow: 1;
   display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pkg-info-item {
+  display: flex;
+  gap: 12px;
   align-items: flex-start;
+  font-size: 0.95rem;
+  color: #334155;
   line-height: 1.5;
 }
 
-.card-features .icon {
-  margin-right: 12px;
-  font-size: 1.2rem;
+.pkg-info-item i {
+  color: #10b981;
+  font-size: 1.1rem;
+  margin-top: 3px;
 }
 
-/* Booking Buttons */
-.btn-book {
+.pkg-footer {
+  padding: 20px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.special-note {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.special-note i {
+  color: #eab308;
+  margin-top: 2px;
+}
+
+.book-pkg-btn {
   width: 100%;
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 1.1rem;
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1.05rem;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s ease;
 }
 
-.btn-book-primary {
-  background: #10b981;
-  color: white;
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
-}
-
-.btn-book-primary:hover {
+.book-pkg-btn:hover {
   background: #059669;
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
 }
 
-.btn-book-secondary {
-  background: #f1f5f9;
+/* Common Features Section */
+.common-features-section {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+}
+
+.common-features-title {
+  text-align: center;
+  font-size: 1.5rem;
   color: #0f172a;
+  margin-bottom: 30px;
 }
 
-.btn-book-secondary:hover {
-  background: #10b981;
-  color: white;
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 15px;
+  border: 1px solid #f1f5f9;
+}
+
+.feature-item i {
+  font-size: 2rem;
+  color: #10b981;
+  margin-bottom: 15px;
+}
+
+.feature-item h4 {
+  font-size: 1.1rem;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.feature-item p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* Food Alert Box */
+.food-alert-box {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 20px;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  color: #92400e;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.food-alert-box i {
+  font-size: 1.5rem;
+  color: #f59e0b;
 }
 
 /* Animations */
@@ -180,15 +243,17 @@
   opacity: 0;
   animation: fadeUp 0.8s ease-out forwards;
 }
-
 .delay-1 {
-  animation-delay: 0.2s;
+  animation-delay: 0.1s;
 }
 .delay-2 {
-  animation-delay: 0.4s;
+  animation-delay: 0.2s;
 }
 .delay-3 {
-  animation-delay: 0.6s;
+  animation-delay: 0.3s;
+}
+.delay-4 {
+  animation-delay: 0.4s;
 }
 
 @keyframes fadeUp {
@@ -202,12 +267,95 @@
   }
 }
 
-/* Responsive fixes */
-@media (max-width: 992px) {
-  .featured-card {
-    transform: scale(1);
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
   }
-  .featured-card:hover {
-    transform: translateY(-10px);
+  .packages-section {
+    padding: 50px 15px;
+  }
+  .common-features-section {
+    padding: 25px;
+  }
+}
+
+/* Umrah Banner Section */
+.umrah-banner {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-radius: 20px;
+  padding: 30px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.2);
+  color: white;
+}
+
+.umrah-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  max-width: 70%;
+}
+
+.umrah-icon-box {
+  background: rgba(255, 255, 255, 0.2);
+  width: 70px;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.umrah-banner-content h3 {
+  font-size: 1.6rem;
+  margin: 0 0 10px 0;
+  font-weight: 800;
+}
+
+.umrah-banner-content p {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.umrah-contact-btn {
+  background: #ffffff;
+  color: #059669;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.umrah-contact-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive for Umrah Banner */
+@media (max-width: 992px) {
+  .umrah-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+    padding: 30px 20px;
+  }
+
+  .umrah-banner-content {
+    max-width: 100%;
+    flex-direction: column;
   }
 }

@@ -23,7 +23,7 @@ const Hero = () => {
         </div>
 
         <h1 className="hero-title animate-fade-up">
-          পবিত্র হজ্জ ও উমরাহ প্যাকেজ-২০২৬
+          পবিত্র হজ্জ ও উমরাহ প্যাকেজ-২০২৭
         </h1>
 
         <p className="hero-subtitle animate-fade-up delay-1">

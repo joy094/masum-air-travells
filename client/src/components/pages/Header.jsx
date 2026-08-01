@@ -50,7 +50,7 @@ const Header = () => {
             <NavLink to="/about">আমাদের সম্পর্কে</NavLink>
           </li>
           <li>
-            <NavLink to="/itinerary">হজের আমলসমূহ</NavLink>
+            <NavLink to="/itinerary">হজ্জের আমলসমূহ</NavLink>
           </li>
 
           {/* <li>

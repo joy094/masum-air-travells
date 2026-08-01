@@ -67,37 +67,17 @@
   font-size: 1rem;
 }
 
-.submit-donate-btn {
-  background: var(--primary);
-  color: white;
-  padding: 15px;
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.submit-donate-btn:hover {
-  background: var(--secondary);
-}
-.submit-donate-btn:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-}
-
 /* ফ্লোটিং লেবেল মেইন স্টাইল */
 .floating-group {
   position: relative;
-  margin-bottom: 20px; /* ইনপুটের মাঝের গ্যাপ */
+  margin-bottom: 5px;
 }
 
 .floating-input {
   width: 100%;
   padding: 15px 12px;
   border: 1px solid #ddd;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 16px;
   outline: none;
   background: white;
@@ -121,7 +101,7 @@
   top: -10px;
   left: 10px;
   font-size: 13px;
-  color: var(--secondary);/* আপনার থিম অনুযায়ী কালার পরিবর্তন করতে পারেন */
+  color: var(--secondary);
   font-weight: bold;
 }
 
@@ -139,19 +119,26 @@
   font-weight: 600;
 }
 
-/* সাবমিট বাটন স্টাইল (ঐচ্ছিক) */
-.submit-donate-btn {
+/* সাবমিট বাটন স্টাইল */
+.submit-booking-btn {
   width: 100%;
   padding: 12px;
-  color: var(--primary);
+  background: var(--primary, #10b981);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
   transition: background 0.3s;
+  margin-top: 10px;
 }
 
-.submit-donate-btn:disabled {
+.submit-booking-btn:hover {
+  background: var(--secondary, #059669);
+}
+
+.submit-booking-btn:disabled {
   background: #ccc;
+  cursor: not-allowed;
 }
