@@ -33,7 +33,7 @@ const Header = () => {
 
         <Link to="/" className="logo">
           {/* <i className="fa-solid fa-hands-praying" /> */}
-          <img src="/logo/final_logo.png" alt="logo" />
+          <img src="/logo/orginal-logo.jpeg" alt="logo" />
           {/* SABEEL FOUNDATION */}
         </Link>
 
@@ -122,7 +122,7 @@ const Header = () => {
               {" "}
               <Link to="/" className="logo">
                 <img
-                  src="/logo/final_logo.png"
+                  src="/logo/orginal-logo.jpeg"
                   alt="logo"
                   className="nav-logo-img"
                 />
