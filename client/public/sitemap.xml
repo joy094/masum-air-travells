@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+  <!-- হোম পেজ (Priority 1.0 - সবচেয়ে বেশি গুরুত্বপূর্ণ) -->
+  <url>
+    <loc>https://masumairtravels.com/</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- প্যাকেজ পেজ (Priority 0.9) -->
+  <url>
+    <loc>https://masumairtravels.com/packages</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- আমাদের সম্পর্কে পেজ (Priority 0.8) -->
+  <url>
+    <loc>https://masumairtravels.com/about</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- শর্তাবলী পেজ (Priority 0.7) -->
+  <url>
+    <loc>https://masumairtravels.com/terms-and-conditions</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

@@ -1,0 +1,12 @@
+# এসইও ফ্রেন্ডলি robots.txt - Masum Air Travels
+
+User-agent: *
+Allow: /
+
+# আপনার যদি কোনো এডমিন প্যানেল বা প্রাইভেট রাউট থাকে, তবে সেগুলো এখানে Disallow করে দেবেন
+Disallow: /admin/
+Disallow: /login/
+Disallow: /dashboard/
+
+# আপনার সাইটম্যাপের লিংক (লাইভ হওয়ার পর yourdomain.com এর জায়গায় আসল ডোমেইন বসিয়ে দেবেন)
+Sitemap: https://masumairtravels.com/sitemap.xml
