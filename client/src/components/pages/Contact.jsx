@@ -63,8 +63,7 @@ const Contact = () => {
               <div>
                 <h4>অফিসের ঠিকানা</h4>
                 <p>
-                  ৫১/৯, দক্ষিন বাসাবো, এমবিট খান ভিলা (২য় তলা), রুম-১/এ,
-                  সবুজবাগ, ঢাকা-১২১৪।
+                  ০১ দক্ষিণ বাসাবো,  এমবিট মাকসুদা ভিলা (তৃতীয় তলা) সবুজবাগ, ঢাকা-১২১৪, ঢাকা
                 </p>
               </div>
             </div>
@@ -92,10 +91,15 @@ const Contact = () => {
             </div>
 
             <div className="social-links">
-              <a href="#" aria-label="Facebook">
+              <a href="https://www.facebook.com/share/1FEUkFffb4/" aria-label="Facebook">
                 <i className="fa-brands fa-facebook-f"></i>
               </a>
-              <a href="#" aria-label="WhatsApp">
+              <a
+                href="https://wa.me/8801304346947?text=Assalamu%20Alaikum%2C%20I%20want%20to%20know%20about%20your%20Hajj%20%26%20Umrah%20packages.%20Please%20share%20details."
+                aria-label="WhatsApp"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <i className="fa-brands fa-whatsapp"></i>
               </a>
               <a href="#" aria-label="YouTube">

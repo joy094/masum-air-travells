@@ -9,13 +9,18 @@ const Footer = () => (
       <div className="footer-col">
         <h4>মাছুম এয়ার ট্রাভেলস্</h4>
         <p>
-          দীর্ঘ ২৪ বছরের অভিজ্ঞতা ও বিশ্বস্ততার সাথে আল্লাহর মেহমানদের সেবায় নিয়োজিত একটি স্বনামধন্য হজ্জ ও উমরাহ এজেন্সি। (হজ লাইসেন্স নং-১০১২)
+          দীর্ঘ ২৪ বছরের অভিজ্ঞতা ও বিশ্বস্ততার সাথে আল্লাহর মেহমানদের সেবায় নিয়োজিত একটি স্বনামধন্য হজ্জ ও উমরাহ এজেন্সি। (হজ্জ লাইসেন্স নং-১০১২)
         </p>
         <div className="social-icons">
-          <a href="#" aria-label="Facebook">
+          <a href="https://www.facebook.com/share/1FEUkFffb4/" aria-label="Facebook">
             <i className="fa-brands fa-facebook-f"></i>
           </a>
-          <a href="#" aria-label="WhatsApp">
+         <a
+                href="https://wa.me/8801304346947?text=Assalamu%20Alaikum%2C%20I%20want%20to%20know%20about%20your%20Hajj%20%26%20Umrah%20packages.%20Please%20share%20details."
+                aria-label="WhatsApp"
+                target="_blank"
+                rel="noreferrer"
+              >
             <i className="fa-brands fa-whatsapp"></i>
           </a>
           <a href="#" aria-label="YouTube">
@@ -65,15 +70,17 @@ const Footer = () => (
         <ul className="contact-list">
           <li>
             <i className="fa-solid fa-location-dot" /> 
-            <span>৫১/৯, দক্ষিন বাসাবো, এমবিট খান ভিলা (২য় তলা), রুম-১/এ, সবুজবাগ, ঢাকা-১২১৪।</span>
+            <span>০১ দক্ষিণ বাসাবো,  এমবিট মাকসুদা ভিলা (তৃতীয় তলা) সবুজবাগ, ঢাকা-১২১৪, ঢাকা</span>
           </li>
           <li>
             <i className="fa-solid fa-phone" /> 
-            <span>+88 01304346947, <br/> +88 01913-376233</span>
+            <span >+8801304346947 <br/> +88 01913376233</span>
           </li>
           <li>
             <i className="fa-solid fa-envelope" /> 
-            <span>masumairtravels@yahoo.com</span>
+            <a href="mailto:masumairtravels@yahoo.com" className="footer-link">
+              masumairtravels@yahoo.com
+            </a>
           </li>
         </ul>
       </div>
@@ -81,7 +88,7 @@ const Footer = () => (
 
     {/* Footer Bottom */}
     <div className="footer-bottom">
-      © ২০২৬ মাছুম এয়ার ট্রাভেলস্ | সর্বস্বত্ব সংরক্ষিত।
+      © ২০২৬ মাছুম এয়ার ট্রাভেলস্ | সর্বস্বত্ব সংরক্ষিত।
     </div>
   </footer>
 );
