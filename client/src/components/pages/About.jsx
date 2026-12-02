@@ -20,36 +20,36 @@ const About = () => {
     { id: 14, year: "২০২৬", count: "৩০২ জন" },
   ];
 
-  // টিম মেম্বারদের ডাটা (আপনার দেওয়া, অপরিবর্তিত)
+  // টিম মেম্বারদের ডাটা (পদবি ও ছবি অপরিবর্তিত রেখে ফোন ও WhatsApp যুক্ত করা হয়েছে)
   const teamMembers = [
     {
       id: 1,
       name: "HAFEZ MAWLANA MD. MASUM BILLAH",
       designation: "PROPRIETOR",
       image: "/mashum.jpeg",
+      phone: "01711189362",
     },
-    
-
- {
+    {
       id: 2,
       name: "MD. MANSUR BILLAH ",
       designation: "ASSISTANT DIRECTOR",
       image: "/mansur.png",
+      phone: "01304346947",
     },
-
-{
+    {
       id: 3,
       name: "MAWLANA MD. SHARIFUL ISLAM",
       designation: "MANAGER",
       image: "/shariful.jpeg",
+      phone: "01866294888",
     },
     {
       id: 4,
       name: "MD. ENAMUL KARIM (BBA-INC)",
       designation: "ACCOUNTANT",
       image: "/enamul.jpeg",
+      phone: "01300411332",
     },
-
   ];
 
   return (
@@ -78,20 +78,20 @@ const About = () => {
         <div className="about-content animate-fade-left delay-1">
           <div className="section-subtitle">আমাদের সম্পর্কে</div>
           <h2 className="section-title">
-            সম্মানিত হজ্জ গমনেচ্ছুক মহোদয়গণ, <br />
-            <span>আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ!</span>
+            সম্মানিত হজ্জ গমনেচ্ছুক মহোদয়গণ, <br />
+            <span>আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ!</span>
           </h2>
 
           <p className="about-text">
-            <strong>মাছুম এয়ার ট্রাভেলস্</strong> দীর্ঘ দুই দশকেরও বেশি সময় ধরে
-            বাংলাদেশি হজ্জ যাত্রীদের সেবায় নিয়োজিত একটি বিশ্বস্ত প্রতিষ্ঠান। আমাদের
-            পথচলার শুরু ২০০২ সালে। পরবর্তীতে ২০১৩ সালে সরকারি হজ্জ্জ লাইসেন্স
-            (নং–১০১২) অর্জনের মাধ্যমে নিজস্ব লাইসেন্সে আনুষ্ঠানিকভাবে কার্যক্রম
-            পরিচালনা শুরু করি।
+            <strong>মাছুম এয়ার ট্রাভেলস্</strong> দীর্ঘ দুই দশকেরও বেশি সময়
+            ধরে বাংলাদেশি হজ্জ যাত্রীদের সেবায় নিয়োজিত একটি বিশ্বস্ত
+            প্রতিষ্ঠান। আমাদের পথচলার শুরু ২০০২ সালে। পরবর্তীতে ২০১৩ সালে সরকারি
+            হজ্জ্জ লাইসেন্স (নং–১০১২) অর্জনের মাধ্যমে নিজস্ব লাইসেন্সে
+            আনুষ্ঠানিকভাবে কার্যক্রম পরিচালনা শুরু করি।
           </p>
 
           <p className="about-text">
-            দীর্ঘ এই পথচলায় আমাদের মূল লক্ষ্য একটাই—হজ্জ্জ যাত্রীদের জন্য
+            দীর্ঘ এই পথচলায় আমাদের মূল লক্ষ্য একটাই—হজ্জ্জ যাত্রীদের জন্য
             নির্ভরযোগ্য, স্বচ্ছ ও দায়িত্বশীল সেবা নিশ্চিত করা। নিবন্ধন, ভিসা
             প্রসেসিং, প্রশিক্ষণ, আবাসন, পরিবহন এবং হজ্জের সার্বিক ব্যবস্থাপনায়
             আমরা আন্তরিকতার সঙ্গে কাজ করে আসছি।
@@ -120,7 +120,8 @@ const About = () => {
           <h3>বছরভিত্তিক হজ্জ্জ যাত্রীর সংখ্যা (নিজস্ব লাইসেন্সে)</h3>
           <p>
             ২০১৩ সাল থেকে ২০২৬ সাল পর্যন্ত সফলভাবে <strong>৩,০২৮ জন</strong>{" "}
-            হজ্জ যাত্রীকে পবিত্র হজ্জ পালনের সুযোগ করে দিতে পেরেছি আলহামদুলিল্লাহ।
+            হজ্জ যাত্রীকে পবিত্র হজ্জ পালনের সুযোগ করে দিতে পেরেছি
+            আলহামদুলিল্লাহ।
           </p>
 
           <div className="table-responsive">
@@ -145,19 +146,19 @@ const About = () => {
 
         <div className="stats-right">
           <div className="at-a-glance-box">
-            <h3>আমাদের পরিচয় এক নজরে</h3>
+            <h3>আমাদের পরিচয় এক নজরে</h3>
             <ul>
               <li>
                 <i className="fa-solid fa-check-circle"></i> ২০০২ সাল থেকে
-                হজ্জসেবায় অভিজ্ঞতা
+                হজ্জসেবায় অভিজ্ঞতা
               </li>
               <li>
                 <i className="fa-solid fa-check-circle"></i> ২০১৩ সাল থেকে
                 নিজস্ব সরকারি হজ্জ লাইসেন্সে কার্যক্রম
               </li>
               <li>
-                <i className="fa-solid fa-check-circle"></i> সরকারি হজ্জ লাইসেন্স
-                নং: ১০১২
+                <i className="fa-solid fa-check-circle"></i> সরকারি হজ্জ
+                লাইসেন্স নং: ১০১২
               </li>
               <li>
                 <i className="fa-solid fa-check-circle"></i> নিজস্ব লাইসেন্সে
@@ -172,9 +173,9 @@ const About = () => {
           <div className="promise-box">
             <i className="fa-solid fa-quote-left"></i>
             <p>
-              আপনাদের আস্থা ও দোয়াই আমাদের এগিয়ে চলার শক্তি। ভবিষ্যতেও একই সততা,
-              স্বচ্ছতা ও দায়িত্বশীলতার সঙ্গে আপনাদের পবিত্র হজ্জ যাত্রার বিশ্বস্ত
-              সঙ্গী হয়ে থাকতে আমরা প্রতিশ্রুতিবদ্ধ।
+              আপনাদের আস্থা ও দোয়াই আমাদের এগিয়ে চলার শক্তি। ভবিষ্যতেও একই
+              সততা, স্বচ্ছতা ও দায়িত্বশীলতার সঙ্গে আপনাদের পবিত্র হজ্জ যাত্রার
+              বিশ্বস্ত সঙ্গী হয়ে থাকতে আমরা প্রতিশ্রুতিবদ্ধ।
             </p>
           </div>
         </div>
@@ -192,39 +193,41 @@ const About = () => {
           </p>
         </div>
         <div className="certificate-grid">
-          {/* এখানে আপনি আপনার লাইসেন্স বা সার্টিফিকেটের ছবিগুলো /license1.jpg এভাবে বসাবেন */}
           <div className="certificate-card">
-            <img
-              src="doc/hajj_certificate.jpeg"
-              alt="Hajj License"
-            />
+            <img src="doc/hajj_certificate.jpeg" alt="Hajj License" />
             <h4>সরকারি হজ্জ লাইসেন্স (১০১২)</h4>
           </div>
           <div className="certificate-card">
-            <img
-              src="doc/haab_certificate.jpeg"
-              alt="HAAB Certificate"
-            />
+            <img src="doc/haab_certificate.jpeg" alt="HAAB Certificate" />
             <h4>HAAB মেম্বারশিপ সনদ</h4>
           </div>
           <div className="certificate-card">
-            <img
-              src="doc/atab_certificate.jpeg"
-              alt="ATAB Certificate"
-            />
+            <img src="doc/atab_certificate.jpeg" alt="ATAB Certificate" />
             <h4>ATAB মেম্বারশিপ সনদ</h4>
+          </div>
+          <div className="certificate-card">
+            <img src="doc/e-trade.jpeg" alt="E-Trade License" />
+            <h4>ট্রেড লাইসেন্স</h4>
+          </div>
+          <div className="certificate-card">
+            <img
+              src="doc/travel-registetion.jpeg"
+              alt="Travel Agency Registration Certificate"
+            />
+            <h4>ট্রাভেল এজেন্সি রেজিস্ট্রেশন সার্টিফিকেট</h4>
           </div>
         </div>
       </div>
 
-      {/* ----------------- টিম সেকশন (অপরিবর্তিত) ----------------- */}
+      {/* ----------------- টিম সেকশন ----------------- */}
       <div className="team-section animate-fade-up delay-4">
         <div className="team-header">
           <h2 className="section-title text-center">
             আমাদের <span>ম্যানেজমেন্ট বোর্ড</span>
           </h2>
           <p className="about-text text-center">
-            যাদের অক্লান্ত পরিশ্রমে আপনাদের হজ্জ সফর হয় সুন্দর, নিরাপদ ও সাবলীল।
+            যাদের অক্লান্ত পরিশ্রমে আপনাদের হজ্জ সফর হয় সুন্দর, নিরাপদ ও
+            সাবলীল।
           </p>
         </div>
 
@@ -234,10 +237,20 @@ const About = () => {
               <div className="team-image-box">
                 <img src={member.image} alt={member.name} />
                 <div className="team-social-overlay">
-                  <a href="#">
+                  <a
+                    href={`https://wa.me/88${member.phone}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} WhatsApp`}
+                    title={`WhatsApp: +88${member.phone}`}
+                  >
                     <i className="fa-brands fa-whatsapp"></i>
                   </a>
-                  <a href="#">
+                  <a
+                    href={`tel:+88${member.phone}`}
+                    aria-label={`${member.name} Call`}
+                    title={`Call: +88${member.phone}`}
+                  >
                     <i className="fa-solid fa-phone"></i>
                   </a>
                 </div>

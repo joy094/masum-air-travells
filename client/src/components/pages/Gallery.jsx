@@ -6,43 +6,43 @@ const Gallery = () => {
   const galleryImages = [
     {
       id: 1,
-      src: "https://images.unsplash.com/photo-1562194633-a4a96063f1a7?q=80&w=600&auto=format&fit=crop", // কাবা শরীফ
-      title: "পবিত্র কাবা শরীফ",
+      src: "/img/Office2.jpeg", // কাবা শরীফ
+      title: "অফিস ফটো",
     },
     {
       id: 2,
-      src: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=600&auto=format&fit=crop", // মদিনা মসজিদে নববী
-      title: "মসজিদে নববী, মদিনা",
+      src: "img/Office1.jpeg", // মদিনা মসজিদে নববী
+      title: "অফিস ফটো",
     },
     {
       id: 3,
-      src: "https://images.unsplash.com/photo-1587975087336-0f53ac5b0910?q=80&w=600&auto=format&fit=crop", // হজ্জযাত্রী/ইহরাম
-      title: "হজ্জের প্রস্তুতি",
+      src: "img/Office3.jpeg", // হজ্জযাত্রী/ইহরাম
+      title: "অফিস ফটো",
     },
     {
       id: 4,
-      src: "https://images.unsplash.com/photo-1591977021689-d8998ab37c82?q=80&w=600&auto=format&fit=crop", // মিনার তাবু
-      title: "মিনায় অবস্থান",
+      src: "img/Office4.jpeg", // মিনার তাবু
+      title: "অফিস ফটো",
     },
     {
       id: 5,
-      src: "https://images.unsplash.com/photo-1589519352676-9a2337a48b60?q=80&w=600&auto=format&fit=crop", // সাঈ করার দৃশ্য
-      title: "সাঈ সম্পন্ন করা",
+      src: "img/Office5.jpeg  ", // সাঈ করার দৃশ্য
+      title: "স",
     },
     {
       id: 6,
-      src: "https://images.unsplash.com/photo-1587170629463-a7f3f7a34928?q=80&w=600&auto=format&fit=crop", // জাবালে নূর
-      title: "জাবালে নূর পাহাড়",
+      src: "img/Office6.jpeg", // জাবালে নূর
+      title: "অফিস ফটো",
     },
     {
       id: 7,
-      src: "https://images.unsplash.com/photo-1542849394-33e901559060?q=80&w=600&auto=format&fit=crop", // গ্রুপ ছবি/সমবেত দোয়া
-      title: "কাফেলা ও দোয়া",
+      src: "img/Office7.jpeg", // গ্রুপ ছবি/সমবেত দোয়া
+      title: "অফিস ফটো",
     },
     {
       id: 8,
-      src: "https://images.unsplash.com/photo-1591604337133-7c2e494a2c2c?q=80&w=600&auto=format&fit=crop", // মক্কা শহরের দৃশ্য
-      title: "পবিত্র মক্কা নগরী",
+      src: "/mansur.png", // মক্কা শহরের দৃশ্য
+      title: "অফিস ফটো",
     },
   ];
 
@@ -51,10 +51,10 @@ const Gallery = () => {
       <div className="gallery-container">
         <div className="gallery-header animate-fade-up">
           <span className="gallery-badge">আমাদের গ্যালারি</span>
-          <h1 className="section-title">পবিত্র সফরের কিছু মুহূর্ত</h1>
-          <p className="section-subtitle">
+          {/* <h1 className="section-title">পবিত্র সফরের কিছু মুহূর্ত</h1> */}
+          {/* <p className="section-subtitle">
             মাছুম এয়ার ট্রাভেলস্-এর সাথে হজ্জ ও উমরাহ পালনকারী হাজীদের পবিত্র মক্কা ও মদিনা ভ্রমণের কিছু দৃশ্য।
-          </p>
+          </p> */}
         </div>
 
         <div className="gallery-grid">
